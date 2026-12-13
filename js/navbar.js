@@ -599,7 +599,7 @@ if (!html) {
         await fetch(
             "components/navbar.html",
             {
-                cache: "default"
+                 cache: "no-cache"
             }
         );
 
