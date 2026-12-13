@@ -1,556 +1,943 @@
 import { auth } from "../firebase/firebase-config.js";
 
 import {
-
-    onAuthStateChanged
-
+    onAuthStateChanged,
+    EmailAuthProvider,
+    reauthenticateWithCredential,
+    updatePassword,
+    sendPasswordResetEmail,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 
 import {
-
     db
-
 } from "../firebase/firebase-config.js";
 
 import {
-
     doc,
-
     getDoc,
-
     updateDoc
-
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
-/* ==========================================
-MENU
-========================================== */
 
-const guestMenu = document.getElementById("guestMenu");
+await window.navbarReady;
 
-const userMenu = document.getElementById("userMenu");
-
-const menuBtn = document.getElementById("menuBtn");
-
-const menuDropdown = document.getElementById("menuDropdown");
 
 /* ==========================================
-PROFILE
+   PROFILE
 ========================================== */
 
 const profileBtn =
-document.getElementById("profileBtn");
+    document.getElementById("profileBtn");
 
 const mobileProfileBtn =
-document.getElementById("mobileProfileBtn");
+    document.getElementById("mobileProfileBtn");
 
 const profileModal =
-document.getElementById("profileModal");
+    document.getElementById("profileModal");
 
 const closeProfile =
-document.getElementById("closeProfile");
+    document.getElementById("closeProfile");
+
+const profileName =
+    document.getElementById("profileName");
+
+const profileEmail =
+    document.getElementById("profileEmail");
+
+const profilePhone =
+    document.getElementById("profilePhone");
 
 const passwordModal =
-document.getElementById("passwordModal");
+    document.getElementById("passwordModal");
 
 const changePasswordBtn =
-document.getElementById("changePasswordBtn");
+    document.getElementById("changePasswordBtn");
 
 const mobilePasswordBtn =
-document.getElementById("mobilePasswordBtn");
+    document.getElementById("mobilePasswordBtn");
 
 const closePassword =
-document.getElementById("closePassword");
+    document.getElementById("closePassword");
 
 const closePasswordBtn =
-document.getElementById("closePasswordBtn");
+    document.getElementById("closePasswordBtn");
 
 const updatePasswordBtn =
-document.getElementById("updatePasswordBtn");
+    document.getElementById("updatePasswordBtn");
 
 const forgotPasswordLink =
-document.getElementById("forgotPasswordLink");
+    document.getElementById("forgotPasswordLink");
 
 const closeProfileBtn =
-document.getElementById("closeProfileBtn");
+    document.getElementById("closeProfileBtn");
 
 const saveProfileBtn =
-document.getElementById("saveProfileBtn");
+    document.getElementById("saveProfileBtn");
+
 
 /* ==========================================
-LOGIN CHECK
+   LOGIN CHECK
 ========================================== */
 
 onAuthStateChanged(auth, async (user) => {
 
-    const mobileGuestMenu = document.getElementById("mobileGuestMenu");
-    const mobileUserMenu = document.getElementById("mobileUserMenu");
-
     if (user) {
 
-        guestMenu.style.display = "none";
-        userMenu.style.display = "block";
+        /* =========================
+           LOGGED IN
+           ========================= */
 
-        if (window.innerWidth <= 768) {
-            if (mobileGuestMenu) mobileGuestMenu.style.display = "none";
-            if (mobileUserMenu) mobileUserMenu.style.display = "block";
+        localStorage.setItem(
+            "fixoservAuthState",
+            "logged-in"
+        );
+
+        if (window.setNavbarAuthState) {
+
+            window.setNavbarAuthState(
+                "logged-in"
+            );
+
         }
 
-        const snap = await getDoc(doc(db, "users", user.uid));
+
+        /* =========================
+           LOAD USER PROFILE
+           ========================= */
+
+        const snap =
+            await getDoc(
+                doc(
+                    db,
+                    "users",
+                    user.uid
+                )
+            );
+
 
         if (snap.exists()) {
 
-            const data = snap.data();
+            const data =
+                snap.data();
 
-            profileName.value = data.name || data.fullName || "";
-            profileEmail.value = data.email || "";
-            profilePhone.value = data.phone || "";
+
+            if (profileName) {
+
+                profileName.value =
+                    data.name ||
+                    data.fullName ||
+                    "";
+
+            }
+
+
+            if (profileEmail) {
+
+                profileEmail.value =
+                    data.email || "";
+
+            }
+
+
+            if (profilePhone) {
+
+                profilePhone.value =
+                    data.phone || "";
+
+            }
 
         }
 
+
     } else {
 
-        guestMenu.style.display = "flex";
-        userMenu.style.display = "none";
+        /* =========================
+           LOGGED OUT
+           ========================= */
 
-        if (window.innerWidth <= 768) {
-            if (mobileGuestMenu) mobileGuestMenu.style.display = "block";
-            if (mobileUserMenu) mobileUserMenu.style.display = "none";
+        localStorage.setItem(
+            "fixoservAuthState",
+            "logged-out"
+        );
+
+
+        if (window.setNavbarAuthState) {
+
+            window.setNavbarAuthState(
+                "logged-out"
+            );
+
         }
 
     }
 
 });
 
-/* ==========================================
-MENU
-========================================== */
 
-menuBtn.addEventListener("click", (e) => {
-
-    e.preventDefault();
-    e.stopPropagation();
-
-    const mobileNav = document.getElementById("mobileNav");
-
-    if (window.innerWidth <= 768) {
-
-        if (mobileNav) {
-            mobileNav.classList.toggle("show");
-        }
-
-        menuDropdown.style.display = "none";
-
-    } else {
-
-        menuDropdown.style.display =
-            menuDropdown.style.display === "block"
-                ? "none"
-                : "block";
-
-        if (mobileNav) {
-            mobileNav.classList.remove("show");
-        }
-
-    }
-
-});
 
 /* ==========================================
-PROFILE
+   PROFILE
 ========================================== */
 
-profileBtn.addEventListener("click",(e)=>{
+if (profileBtn) {
 
-    e.preventDefault();
+    profileBtn.addEventListener(
+        "click",
+        (e) => {
 
-    menuDropdown.style.display="none";
+            e.preventDefault();
 
-    profileModal.style.display="flex";
 
-});
+            if (
+                typeof window.closeNavbarMenus ===
+                "function"
+            ) {
+
+                window.closeNavbarMenus();
+
+            }
+
+
+            if (profileModal) {
+
+                profileModal.style.display =
+                    "flex";
+
+            }
+
+        }
+    );
+
+}
 
 
 if (mobileProfileBtn) {
 
-    mobileProfileBtn.addEventListener("click", (e) => {
+    mobileProfileBtn.addEventListener(
+        "click",
+        (e) => {
 
-        e.preventDefault();
+            e.preventDefault();
 
-        document.getElementById("mobileNav").classList.remove("show");
 
-        profileModal.style.display = "flex";
+            const mobileNav =
+                document.getElementById(
+                    "mobileNav"
+                );
 
-    });
+
+            if (mobileNav) {
+
+                mobileNav.classList.remove(
+                    "show"
+                );
+
+            }
+
+
+            if (profileModal) {
+
+                profileModal.style.display =
+                    "flex";
+
+            }
+
+        }
+    );
 
 }
+
+
 /* ==========================================
-CHANGE PASSWORD POPUP
+   CHANGE PASSWORD POPUP
 ========================================== */
 
-changePasswordBtn.addEventListener("click",(e)=>{
+if (changePasswordBtn) {
 
-    e.preventDefault();
+    changePasswordBtn.addEventListener(
+        "click",
+        (e) => {
 
-    menuDropdown.style.display="none";
+            e.preventDefault();
 
-    passwordModal.style.display="flex";
 
-});
+            if (
+                typeof window.closeNavbarMenus ===
+                "function"
+            ) {
+
+                window.closeNavbarMenus();
+
+            }
+
+
+            if (passwordModal) {
+
+                passwordModal.style.display =
+                    "flex";
+
+            }
+
+        }
+    );
+
+}
 
 
 if (mobilePasswordBtn) {
 
-    mobilePasswordBtn.addEventListener("click", (e) => {
+    mobilePasswordBtn.addEventListener(
+        "click",
+        (e) => {
 
-        e.preventDefault();
+            e.preventDefault();
 
-        document.getElementById("mobileNav").classList.remove("show");
 
-        passwordModal.style.display = "flex";
+            const mobileNav =
+                document.getElementById(
+                    "mobileNav"
+                );
 
-    });
 
-}
+            if (mobileNav) {
 
-closePassword.addEventListener("click",()=>{
-
-    passwordModal.style.display="none";
-
-});
-
-closePasswordBtn.addEventListener("click",()=>{
-
-    passwordModal.style.display="none";
-
-});
-
-closeProfile.addEventListener("click",()=>{
-
-    profileModal.style.display="none";
-
-});
-
-closeProfileBtn.addEventListener("click",()=>{
-
-    profileModal.style.display="none";
-
-});
-
-window.addEventListener("click", (e) => {
-
-    const mobileNav = document.getElementById("mobileNav");
-
-    if (e.target === profileModal) {
-        profileModal.style.display = "none";
-    }
-
-    if (e.target === passwordModal) {
-        passwordModal.style.display = "none";
-    }
-
-    if (
-        !menuBtn.contains(e.target) &&
-        !menuDropdown.contains(e.target)
-    ) {
-        menuDropdown.style.display = "none";
-    }
-
-    if (
-        mobileNav &&
-        !mobileNav.contains(e.target) &&
-        !menuBtn.contains(e.target)
-    ) {
-        mobileNav.classList.remove("show");
-    }
-
-});
-
-/* ==========================================
-SAVE PROFILE
-========================================== */
-
-saveProfileBtn.addEventListener("click", async () => {
-
-    const user = auth.currentUser;
-
-    if (!user) return;
-
-    try {
-
-        await updateDoc(
-
-            doc(db, "users", user.uid),
-
-            {
-
-                name: document.getElementById("profileName").value,
-
-                phone: document.getElementById("profilePhone").value
+                mobileNav.classList.remove(
+                    "show"
+                );
 
             }
 
-        );
 
-        showToast("Profile Updated Successfully.");
+            if (passwordModal) {
 
-        profileModal.style.display = "none";
+                passwordModal.style.display =
+                    "flex";
 
-    }
+            }
 
-    catch (error) {
-
-        console.error(error);
-
-        showToast("Unable to update profile.", "error");
-
-    }
-
-});
-
-/* ==========================================
-CHANGE PASSWORD
-========================================== */
-
-import {
-
-    EmailAuthProvider,
-
-    reauthenticateWithCredential,
-
-    updatePassword,
-
-    sendPasswordResetEmail,
-
-    signOut
-
-} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
-
-updatePasswordBtn.addEventListener("click", async()=>{
-
-    const currentPassword =
-    document.getElementById("currentPassword").value;
-
-    const newPassword =
-    document.getElementById("newPassword").value;
-
-    const confirmPassword =
-    document.getElementById("confirmNewPassword").value;
-
-    if(newPassword!==confirmPassword){
-
-        showToast("Passwords do not match.");
-
-        return;
-
-    }
-
-    try{
-
-        const user = auth.currentUser;
-
-        const credential = EmailAuthProvider.credential(
-
-            user.email,
-
-            currentPassword
-
-        );
-
-        await reauthenticateWithCredential(
-
-            user,
-
-            credential
-
-        );
-
-        await updatePassword(
-
-            user,
-
-            newPassword
-
-        );
-
-        showToast("Password Updated Successfully.");
-
-        passwordModal.style.display="none";
-
-    }
-
-    catch(error){
-
-        showToast(error.message);
-
-    }
-
-});
-
-/* ==========================================
-FORGOT PASSWORD
-========================================== */
-
-forgotPasswordLink.addEventListener("click",async(e)=>{
-
-    e.preventDefault();
-
-    const user = auth.currentUser;
-
-    await sendPasswordResetEmail(
-
-        auth,
-
-        user.email
-
+        }
     );
 
-    showToast("Password reset email sent.");
+}
 
-});
 
-/* ==========================================
-SHOW / HIDE PASSWORDS
-========================================== */
+if (closePassword) {
 
-function togglePassword(inputId, iconId){
+    closePassword.addEventListener(
+        "click",
+        () => {
 
-    const input = document.getElementById(inputId);
+            if (passwordModal) {
 
-    const icon = document.getElementById(iconId);
+                passwordModal.style.display =
+                    "none";
 
-    icon.addEventListener("click",()=>{
-
-        if(input.type==="password"){
-
-            input.type="text";
-
-            icon.classList.remove("fa-eye");
-
-            icon.classList.add("fa-eye-slash");
+            }
 
         }
-
-        else{
-
-            input.type="password";
-
-            icon.classList.remove("fa-eye-slash");
-
-            icon.classList.add("fa-eye");
-
-        }
-
-    });
+    );
 
 }
+
+
+if (closePasswordBtn) {
+
+    closePasswordBtn.addEventListener(
+        "click",
+        () => {
+
+            if (passwordModal) {
+
+                passwordModal.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+if (closeProfile) {
+
+    closeProfile.addEventListener(
+        "click",
+        () => {
+
+            if (profileModal) {
+
+                profileModal.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+if (closeProfileBtn) {
+
+    closeProfileBtn.addEventListener(
+        "click",
+        () => {
+
+            if (profileModal) {
+
+                profileModal.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+   SAVE PROFILE
+========================================== */
+
+if (saveProfileBtn) {
+
+    saveProfileBtn.addEventListener(
+        "click",
+        async () => {
+
+            const user =
+                auth.currentUser;
+
+
+            if (!user) {
+                return;
+            }
+
+
+            try {
+
+                await updateDoc(
+
+                    doc(
+                        db,
+                        "users",
+                        user.uid
+                    ),
+
+                    {
+
+                        name:
+                            document.getElementById(
+                                "profileName"
+                            ).value,
+
+                        phone:
+                            document.getElementById(
+                                "profilePhone"
+                            ).value
+
+                    }
+
+                );
+
+
+                showToast(
+                    "Profile Updated Successfully."
+                );
+
+
+                if (profileModal) {
+
+                    profileModal.style.display =
+                        "none";
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+
+                showToast(
+                    "Unable to update profile.",
+                    "error"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+   CHANGE PASSWORD
+========================================== */
+
+if (updatePasswordBtn) {
+
+    updatePasswordBtn.addEventListener(
+        "click",
+        async () => {
+
+            const currentPassword =
+                document.getElementById(
+                    "currentPassword"
+                ).value;
+
+
+            const newPassword =
+                document.getElementById(
+                    "newPassword"
+                ).value;
+
+
+            const confirmPassword =
+                document.getElementById(
+                    "confirmNewPassword"
+                ).value;
+
+
+            if (
+                newPassword !==
+                confirmPassword
+            ) {
+
+                showToast(
+                    "Passwords do not match."
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+                const user =
+                    auth.currentUser;
+
+
+                const credential =
+                    EmailAuthProvider.credential(
+
+                        user.email,
+
+                        currentPassword
+
+                    );
+
+
+                await reauthenticateWithCredential(
+
+                    user,
+
+                    credential
+
+                );
+
+
+                await updatePassword(
+
+                    user,
+
+                    newPassword
+
+                );
+
+
+                showToast(
+                    "Password Updated Successfully."
+                );
+
+
+                if (passwordModal) {
+
+                    passwordModal.style.display =
+                        "none";
+
+                }
+
+            }
+
+            catch (error) {
+
+                showToast(
+                    error.message
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+   FORGOT PASSWORD
+========================================== */
+
+if (forgotPasswordLink) {
+
+    forgotPasswordLink.addEventListener(
+        "click",
+        async (e) => {
+
+            e.preventDefault();
+
+
+            const user =
+                auth.currentUser;
+
+
+            if (!user) {
+
+                showToast(
+                    "No logged-in user found.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+                await sendPasswordResetEmail(
+
+                    auth,
+
+                    user.email
+
+                );
+
+
+                showToast(
+                    "Password reset email sent."
+                );
+
+            }
+
+            catch (error) {
+
+                showToast(
+                    error.message,
+                    "error"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+   SHOW / HIDE PASSWORDS
+========================================== */
+
+function togglePassword(
+    inputId,
+    iconId
+) {
+
+    const input =
+        document.getElementById(
+            inputId
+        );
+
+
+    const icon =
+        document.getElementById(
+            iconId
+        );
+
+
+    if (!input || !icon) {
+        return;
+    }
+
+
+    icon.addEventListener(
+        "click",
+        () => {
+
+            if (
+                input.type ===
+                "password"
+            ) {
+
+                input.type =
+                    "text";
+
+
+                icon.classList.remove(
+                    "fa-eye"
+                );
+
+
+                icon.classList.add(
+                    "fa-eye-slash"
+                );
+
+            }
+
+            else {
+
+                input.type =
+                    "password";
+
+
+                icon.classList.remove(
+                    "fa-eye-slash"
+                );
+
+
+                icon.classList.add(
+                    "fa-eye"
+                );
+
+            }
+
+        }
+    );
+
+}
+
 
 togglePassword(
     "currentPassword",
     "toggleCurrentPassword"
 );
 
+
 togglePassword(
     "newPassword",
     "toggleNewPassword"
 );
+
 
 togglePassword(
     "confirmNewPassword",
     "toggleConfirmPassword"
 );
 
+
 /* ==========================================
-LOGOUT
+   LOGOUT
 ========================================== */
 
 const logoutBtn =
-document.getElementById("logoutBtn");
-
-const mobileLogoutBtn =
-document.getElementById("mobileLogoutBtn");
-
-logoutBtn.addEventListener("click", async(e)=>{
-
-    e.preventDefault();
-
-    const result = confirm(
-
-        "Are you sure you want to logout?"
-
+    document.getElementById(
+        "logoutBtn"
     );
 
-    if(!result) return;
 
-    try{
+const mobileLogoutBtn =
+    document.getElementById(
+        "mobileLogoutBtn"
+    );
 
-        await signOut(auth);
 
-        window.location.href="login.html";
+if (logoutBtn) {
 
-    }
+    logoutBtn.addEventListener(
+        "click",
+        async (e) => {
 
-    catch(error){
+            e.preventDefault();
 
-        console.error(error);
 
-        showToast("Logout Failed.");
+            const result =
+                confirm(
+                    "Are you sure you want to logout?"
+                );
 
-    }
 
-});
+            if (!result) {
+                return;
+            }
+
+
+            try {
+
+                localStorage.setItem(
+                    "fixoservAuthState",
+                    "logged-out"
+                );
+
+
+                if (
+                    window.setNavbarAuthState
+                ) {
+
+                    window.setNavbarAuthState(
+                        "logged-out"
+                    );
+
+                }
+
+
+                await signOut(auth);
+
+
+                window.location.href =
+                    "login.html";
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+
+                showToast(
+                    "Logout Failed.",
+                    "error"
+                );
+
+            }
+
+        }
+    );
+
+}
+
 
 if (mobileLogoutBtn) {
 
-    mobileLogoutBtn.addEventListener("click", async (e) => {
+    mobileLogoutBtn.addEventListener(
+        "click",
+        async (e) => {
 
-        e.preventDefault();
+            e.preventDefault();
 
-        const result = confirm("Are you sure you want to logout?");
 
-        if (!result) return;
+            const result =
+                confirm(
+                    "Are you sure you want to logout?"
+                );
 
-        try {
 
-            await signOut(auth);
+            if (!result) {
+                return;
+            }
 
-            window.location.href = "login.html";
 
-        } catch (error) {
+            try {
 
-            showToast("Logout Failed.");
+                localStorage.setItem(
+                    "fixoservAuthState",
+                    "logged-out"
+                );
+
+
+                if (
+                    window.setNavbarAuthState
+                ) {
+
+                    window.setNavbarAuthState(
+                        "logged-out"
+                    );
+
+                }
+
+
+                await signOut(auth);
+
+
+                window.location.href =
+                    "login.html";
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+
+                showToast(
+                    "Logout Failed.",
+                    "error"
+                );
+
+            }
 
         }
-
-    });
+    );
 
 }
 
 
 /* ==========================================
-TOAST NOTIFICATION
+   TOAST NOTIFICATION
 ========================================== */
 
-function showToast(message, type = "success") {
+function showToast(
+    message,
+    type = "success"
+) {
 
-    const toast = document.getElementById("toast");
+    const toast =
+        document.getElementById(
+            "toast"
+        );
 
-    if (!toast) return;
+
+    if (!toast) {
+        return;
+    }
+
 
     toast.className = "";
 
-    toast.classList.add(type);
 
-    if (type === "success") {
-        toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${message}`;
-    } else {
-        toast.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${message}`;
+    toast.classList.add(
+        type
+    );
+
+
+    if (
+        type ===
+        "success"
+    ) {
+
+        toast.innerHTML =
+            `<i class="fa-solid fa-circle-check"></i> ${message}`;
+
     }
 
-    toast.classList.add("show");
+    else {
 
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 3000);
+        toast.innerHTML =
+            `<i class="fa-solid fa-circle-xmark"></i> ${message}`;
+
+    }
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        () => {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },
+        3000
+    );
 
 }

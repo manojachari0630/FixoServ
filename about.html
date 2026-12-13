@@ -22,123 +22,8 @@
 
 <!-- ================= NAVBAR ================= -->
 
-<header>
 
-    <nav class="navbar">
-
-        <div class="logo">
-            <a href="index.html">FixoServ</a>
-        </div>
-
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html" class="active">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="booking.html">Booking</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-
-        <div class="account-area">
-
-            <div id="guestMenu">
-                <a href="login.html" class="login-btn">Login</a>
-                <a href="register.html" class="register-btn">Register</a>
-            </div>
-
-            <div id="userMenu" style="display:none;">
-
-                <button id="menuBtn">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-
-                <div id="menuDropdown">
-
-                    <a href="#" id="profileBtn">
-                        <i class="fa-solid fa-user"></i>
-                        My Profile
-                    </a>
-
-                    <a href="my-bookings.html">
-                        <i class="fa-solid fa-calendar-check"></i>
-                        My Bookings
-                    </a>
-
-                    <a href="#" id="changePasswordBtn">
-                        <i class="fa-solid fa-lock"></i>
-                        Change Password
-                    </a>
-
-                    <a href="#" id="logoutBtn">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        Logout
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
-
-    <!-- Mobile Navigation -->
-
-    <div id="mobileNav">
-
-        <a href="index.html">Home</a>
-
-        <a href="about.html" class="active">About</a>
-
-        <a href="services.html">Services</a>
-
-        <a href="booking.html">Booking</a>
-
-        <a href="contact.html">Contact</a>
-
-        <hr>
-
-        <div id="mobileGuestMenu">
-
-            <a href="login.html">
-                <i class="fa-solid fa-right-to-bracket"></i>
-                Login
-            </a>
-
-            <a href="register.html">
-                <i class="fa-solid fa-user-plus"></i>
-                Register
-            </a>
-
-        </div>
-
-        <div id="mobileUserMenu" style="display:none;">
-
-            <a href="#" id="mobileProfileBtn">
-                <i class="fa-solid fa-user"></i>
-                My Profile
-            </a>
-
-            <a href="my-bookings.html">
-                <i class="fa-solid fa-calendar-check"></i>
-                My Bookings
-            </a>
-
-            <a href="#" id="mobilePasswordBtn">
-                <i class="fa-solid fa-lock"></i>
-                Change Password
-            </a>
-
-            <a href="#" id="mobileLogoutBtn">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                Logout
-            </a>
-
-        </div>
-
-    </div>
-
-</header>
-
+<main id="pageContent">
 <!-- ================= HERO ================= -->
 
 
@@ -178,6 +63,7 @@
     </div>
 
 </section>
+</main>
 <!-- ================= MISSION & VISION ================= -->
 
 <section class="mission-vision">
@@ -453,13 +339,6 @@
 
 </section>
 
-<!-- ================= FOOTER ================= -->
-
-    <script type="module" src="js/script.js"></script>
-
-</body>
-
-</html>
 <!-- ================= CTA ================= -->
 
 <section class="cta-section">
@@ -491,3 +370,171 @@
     </div>
 
 </section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<div id="footer"></div>
+
+
+<script type="module" src="js/navbar.js"></script>
+<script type="module" src="js/script.js"></script>
+
+<script src="js/footer.js"></script>
+
+
+<!-- ===========================
+PROFILE MODAL
+=========================== -->
+
+<div id="profileModal" class="profile-modal">
+
+    <div class="profile-box">
+
+        <span id="closeProfile">&times;</span>
+
+        <h2>My Profile</h2>
+
+        <div class="profile-image">
+            <i class="fa-solid fa-circle-user"></i>
+        </div>
+
+        <div class="profile-details">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                id="profileName"
+            >
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                id="profileEmail"
+                readonly
+            >
+
+            <label>Phone Number</label>
+
+            <input
+                type="text"
+                id="profilePhone"
+                maxlength="10"
+            >
+
+        </div>
+
+        <div class="profile-buttons">
+
+            <button id="saveProfileBtn">
+                Save Changes
+            </button>
+
+            <button id="closeProfileBtn">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===========================
+CHANGE PASSWORD MODAL
+=========================== -->
+
+<div id="passwordModal" class="profile-modal">
+
+    <div class="profile-box">
+
+        <span id="closePassword">&times;</span>
+
+        <h2>Change Password</h2>
+
+        <div class="profile-details">
+
+            <label>Current Password</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="currentPassword"
+                    placeholder="Enter Current Password"
+                >
+
+                <i
+                    class="fa-solid fa-eye"
+                    id="toggleCurrentPassword">
+                </i>
+
+            </div>
+
+            <label>New Password</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="Enter New Password"
+                >
+
+                <i
+                    class="fa-solid fa-eye"
+                    id="toggleNewPassword">
+                </i>
+
+            </div>
+
+            <label>Confirm Password</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="confirmNewPassword"
+                    placeholder="Confirm New Password"
+                >
+
+                <i
+                    class="fa-solid fa-eye"
+                    id="toggleConfirmPassword">
+                </i>
+
+            </div>
+
+            <a
+                href="#"
+                id="forgotPasswordLink"
+                style="color:#2563eb;text-decoration:none;font-size:14px;margin-top:8px;"
+            >
+                Forgot Password?
+            </a>
+
+        </div>
+
+        <div class="profile-buttons">
+
+            <button id="updatePasswordBtn">
+                Update Password
+            </button>
+
+            <button id="closePasswordBtn">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="toast"></div>
+
+</body>
+</html>

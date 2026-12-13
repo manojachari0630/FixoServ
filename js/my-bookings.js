@@ -25,6 +25,28 @@ const bookingList =
 const searchBooking =
     document.getElementById("searchBooking");
 
+    /* ==========================================
+   PREVENT EMAIL AUTOFILL
+========================================== */
+
+if (searchBooking) {
+
+    searchBooking.value = "";
+
+    searchBooking.addEventListener(
+        "focus",
+        () => {
+            searchBooking.removeAttribute("readonly");
+        },
+        { once: true }
+    );
+
+    window.addEventListener("pageshow", () => {
+        searchBooking.value = "";
+    });
+
+}
+
 const detailsModal =
     document.getElementById("detailsModal");
 
@@ -75,15 +97,18 @@ window.onclick = (e) => {
 /* ==========================================
    AUTHENTICATION
 ========================================== */
-
+document.documentElement.classList.add("my-bookings-loading");
 onAuthStateChanged(auth, (user) => {
 
     if (!user) {
 
+        document.documentElement.classList.remove(
+            "my-bookings-loading"
+        );
+
         window.location.href = "login.html";
 
         return;
-
     }
 
     loadBookings(user.uid);
@@ -168,6 +193,10 @@ function loadBookings(uid) {
                 return dateB - dateA;
 
             });
+
+            document.documentElement.classList.remove(
+    "my-bookings-loading"
+);
 
 
             renderBookings();

@@ -4,184 +4,7 @@
 
 @media screen and (max-width:768px){
 
-/* Header */
 
-header{
-    position:sticky;
-    top:0;
-    z-index:99999;
-    background:#fff;
-}
-
-.navbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:15px 18px;
-}
-
-/* Logo */
-
-.logo{
-    flex:1;
-}
-
-.logo a{
-    font-size:28px;
-    font-weight:700;
-}
-
-/* Hide Desktop Navigation */
-
-.nav-links{
-    display:none !important;
-}
-
-.book-btn{
-    display:none !important;
-}
-
-/* Right Side */
-
-.account-area{
-    display:flex;
-    justify-content:flex-end;
-    align-items:center;
-}
-
-/* Guest Buttons */
-
-/* Guest Buttons */
-
-#guestMenu{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-#guestMenu .login-btn{
-    color:#2563eb;
-    font-size:14px;
-    font-weight:600;
-    text-decoration:none;
-}
-
-#guestMenu .register-btn{
-    background:#2563eb;
-    color:white;
-    padding:8px 12px;
-    border-radius:8px;
-    font-size:14px;
-    font-weight:600;
-    text-decoration:none;
-}
-
-
-
-#menuBtn{
-    display:flex;
-
-    width:46px;
-    height:46px;
-
-    border:none;
-    border-radius:12px;
-
-    background:#2563eb;
-    color:white;
-
-    align-items:center;
-    justify-content:center;
-
-    font-size:20px;
-    cursor:pointer;
-}
-
-/* Menu Button */
-
-#menuBtn{
-    width:46px;
-    height:46px;
-    border:none;
-    border-radius:12px;
-    background:#2563eb;
-    color:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:20px;
-    cursor:pointer;
-}
-
-/* ==========================
-   MOBILE NAVIGATION
-========================== */
-
-#mobileNav{
-
-    display:none;
-
-    position:absolute;
-
-    top:72px;
-
-    left:0;
-
-    width:100%;
-
-    background:#fff;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.15);
-
-    border-radius:0 0 18px 18px;
-
-    overflow:hidden;
-
-    z-index:99999;
-
-}
-
-#mobileNav.show{
-    display:block;
-}
-
-#mobileNav a{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
-    padding:16px 22px;
-
-    color:#333;
-
-    text-decoration:none;
-
-    font-weight:500;
-
-    border-bottom:1px solid #eee;
-
-}
-
-#mobileNav a:hover{
-
-    background:#f5f7ff;
-
-    color:#2563eb;
-
-}
-
-#mobileNav hr{
-
-    border:none;
-
-    border-top:1px solid #eee;
-
-    margin:0;
-
-}
 
 /* ==========================
    HERO
@@ -860,4 +683,55 @@ footer{
 
 }
 
+}
+
+/* =========================================
+   FIXOSERV LOGO - MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .logo a {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    /* Logo - proportional to 68px desktop */
+    .logo a img {
+        width: 52px !important;
+        height: 52px !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin-right: 4px !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .logo a .fixo,
+    .logo a .serv {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+    }
+
+    .logo {
+        white-space: nowrap !important;
+    }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+
+    .logo a img {
+        width: 46px !important;
+        height: 46px !important;
+        margin-right: 3px !important;
+    }
+
+    .logo a .fixo,
+    .logo a .serv {
+        font-size: 24px !important;
+    }
 }

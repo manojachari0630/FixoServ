@@ -476,3 +476,296 @@ SEARCH & FILTER
     color:white;
 
 }
+
+/* =========================================================
+   FIXOSERV — PROFILE / PASSWORD MODALS
+   ========================================================= */
+
+.profile-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    z-index: 20000;
+}
+
+.profile-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    padding: 32px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.22);
+
+    box-sizing: border-box;
+}
+
+#closeProfile,
+#closePassword {
+    position: absolute;
+
+    top: 14px;
+    right: 18px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #64748b;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    border-radius: 8px;
+}
+
+#closeProfile:hover,
+#closePassword:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+}
+
+.profile-box h2 {
+    margin: 0 0 24px;
+
+    color: #0f172a;
+
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.profile-image {
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eff6ff;
+}
+
+.profile-image i {
+    color: #2563eb;
+    font-size: 42px;
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-details label {
+    margin-top: 6px;
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-details input {
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px 13px;
+
+    color: #0f172a;
+    background: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+.profile-details input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.profile-details input[readonly] {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.password-box {
+    position: relative;
+    width: 100%;
+}
+
+.password-box input {
+    padding-right: 46px;
+}
+
+.password-box i {
+    position: absolute;
+
+    top: 50%;
+    right: 14px;
+
+    transform: translateY(-50%);
+
+    color: #64748b;
+
+    cursor: pointer;
+}
+
+.password-box i:hover {
+    color: #2563eb;
+}
+
+#forgotPasswordLink {
+    display: inline-block;
+
+    margin-top: 6px;
+
+    color: #2563eb !important;
+
+    font-size: 13px !important;
+
+    text-decoration: none;
+}
+
+.profile-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 26px;
+}
+
+.profile-buttons button {
+    flex: 1;
+
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    border: 1px solid transparent;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#saveProfileBtn,
+#updatePasswordBtn {
+    color: #ffffff;
+
+    background: #2563eb;
+
+    border-color: #2563eb;
+}
+
+#saveProfileBtn:hover,
+#updatePasswordBtn:hover {
+    background: #1d4ed8;
+}
+
+#closeProfileBtn,
+#closePasswordBtn {
+    color: #334155;
+
+    background: #ffffff;
+
+    border-color: #cbd5e1;
+}
+
+#closeProfileBtn:hover,
+#closePasswordBtn:hover {
+    background: #f8fafc;
+}
+
+#toast {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    padding: 13px 17px;
+
+    color: #ffffff;
+
+    background: #0f172a;
+
+    border-radius: 10px;
+
+    z-index: 30000;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+#toast.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 768px) {
+
+    .profile-modal {
+        padding: 15px;
+    }
+
+    .profile-box {
+        max-width: 100%;
+        padding: 26px 20px;
+        border-radius: 16px;
+    }
+
+    .profile-box h2 {
+        font-size: 24px;
+    }
+
+    .profile-buttons {
+        flex-direction: column;
+    }
+}

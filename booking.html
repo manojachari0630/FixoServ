@@ -16,43 +16,17 @@
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-<style>
-footer{
-    display:none !important;
-}
-</style>
+
 
 </head>
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
 
-<header>
 
-<nav class="navbar">
 
-<div class="logo">
-<a href="index.html">FixoServ</a>
-</div>
 
-<ul class="nav-links">
-
-<li><a href="index.html">Home</a></li>
-
-<li><a href="about.html">About</a></li>
-
-<li><a href="services.html">Services</a></li>
-
-<li><a href="booking.html" class="active">Booking</a></li>
-
-<li><a href="contact.html">Contact</a></li>
-
-</ul>
-
-</nav>
-
-</header>
+<main id="pageContent">
 
 <!-- ================= HERO ================= -->
 
@@ -75,6 +49,30 @@ Professional Home Services at Your Doorstep
 </div>
 
 </section>
+<!-- SUCCESS POPUP -->
+
+<div class="success-popup" id="successPopup">
+
+<div class="popup-content">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<h2>Booking Successful</h2>
+
+<p>Your booking has been submitted successfully.</p>
+
+<p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+
+<a href="index.html" class="home-btn">
+
+Back to Home
+
+</a>
+
+</div>
+
+</div>
+</main>
 
 <!-- ================= PROGRESS ================= -->
 
@@ -344,6 +342,65 @@ Next
 
 </div>
 
+
+<!-- ================= LOCATION CONTAINER ================= -->
+
+<div class="location-container">
+
+    <div class="location-content">
+
+        <div class="location-icon">
+            <i class="fa-solid fa-location-dot"></i>
+        </div>
+
+        <div class="location-text">
+
+            <h3>Use Your Current Location</h3>
+
+            <p>
+                Automatically detect your location and fill
+                your address details.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="useLocationBtn"
+        class="use-location-btn">
+
+        <i class="fa-solid fa-location-crosshairs"></i>
+
+        Use My Location
+
+    </button>
+
+
+    <p
+        id="locationStatus"
+        class="location-status">
+    </p>
+
+
+    <a
+        href="#"
+        id="locationMapLink"
+        class="location-map-link"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <i class="fa-solid fa-map-location-dot"></i>
+
+        Open Location in Maps
+
+    </a>
+
+</div>
+
+
 <div class="buttons">
 
 <button type="button" class="prev">
@@ -529,45 +586,149 @@ Confirm Booking
 
 </section>
 
-<!-- SUCCESS POPUP -->
 
-<div class="success-popup" id="successPopup">
 
-<div class="popup-content">
+<div id="footer"></div>
 
-<i class="fa-solid fa-circle-check"></i>
+<!-- ===========================
+PROFILE MODAL
+=========================== -->
 
-<h2>Booking Successful</h2>
+<div id="profileModal" class="profile-modal">
 
-<p>Your booking has been submitted successfully.</p>
+    <div class="profile-box">
 
-<p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+        <span id="closeProfile">&times;</span>
 
-<a href="index.html" class="home-btn">
+        <h2>My Profile</h2>
 
-Back to Home
+        <div class="profile-image">
+            <i class="fa-solid fa-circle-user"></i>
+        </div>
 
-</a>
+        <div class="profile-details">
+
+            <label>Full Name</label>
+            <input type="text" id="profileName">
+
+            <label>Email</label>
+            <input type="email" id="profileEmail" readonly>
+
+            <label>Phone Number</label>
+            <input type="text" id="profilePhone" maxlength="10">
+
+        </div>
+
+        <div class="profile-buttons">
+            <button id="saveProfileBtn">
+                Save Changes
+            </button>
+
+            <button id="closeProfileBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
 
 </div>
 
+<!-- ===========================
+CHANGE PASSWORD MODAL
+=========================== -->
+
+<div id="passwordModal" class="profile-modal">
+
+    <div class="profile-box">
+
+        <span id="closePassword">&times;</span>
+
+        <h2>Change Password</h2>
+
+        <div class="profile-details">
+
+            <label>Current Password</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="currentPassword"
+                    placeholder="Enter Current Password"
+                >
+
+                <i
+                    class="fa-solid fa-eye"
+                    id="toggleCurrentPassword">
+                </i>
+
+            </div>
+
+            <label>New Password</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="Enter New Password"
+                >
+
+                <i
+                    class="fa-solid fa-eye"
+                    id="toggleNewPassword">
+                </i>
+
+            </div>
+
+            <label>Confirm Password</label>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="confirmNewPassword"
+                    placeholder="Confirm New Password"
+                >
+
+                <i
+                    class="fa-solid fa-eye"
+                    id="toggleConfirmPassword">
+                </i>
+
+            </div>
+
+            <a href="#" id="forgotPasswordLink">
+                Forgot Password?
+            </a>
+
+        </div>
+
+        <div class="profile-buttons">
+
+            <button id="updatePasswordBtn">
+                Update Password
+            </button>
+
+            <button id="closePasswordBtn">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
 
-<footer>
+<div id="toast"></div>
 
-<div class="footer-container">
-
-<h2>FixoServ</h2>
-
-<p>Reliable Home Services at Your Doorstep</p>
-
-<p>© 2026 FixoServ. All Rights Reserved.</p>
-
-</div>
-
-</footer>
-
+<script type="module" src="js/navbar.js"></script>
+<script type="module" src="js/script.js"></script>
 <script type="module" src="js/booking.js"></script>
+
+<script src="js/footer.js"></script>
+
+
 
 </body>
 

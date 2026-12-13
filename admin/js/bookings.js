@@ -785,18 +785,62 @@ document.addEventListener("click", (e) => {
 
 });
 // =======================================================
-// OPEN REJECT MODAL
+// OPEN REJECT / CANCEL MODAL
 // =======================================================
 
-document.addEventListener("click",(e)=>{
+document.addEventListener("click", (e) => {
 
-    const btn=e.target.closest(".reject-btn");
+    const btn =
+        e.target.closest(".reject-btn, .cancel-btn");
 
-    if(!btn) return;
+    if (!btn) return;
 
-    rejectBookingId=btn.dataset.id;
+    rejectBookingId =
+        btn.dataset.id;
 
-    document.getElementById("rejectReason").value="";
+    document.getElementById(
+        "rejectReason"
+    ).value = "";
+
+    const modalTitle =
+        rejectModal?.querySelector(
+            ".modal-header h2"
+        );
+
+    const confirmButton =
+        document.getElementById(
+            "confirmReject"
+        );
+
+    /* Accepted booking = Cancel */
+    if (btn.classList.contains("cancel-btn")) {
+
+        if (modalTitle) {
+            modalTitle.textContent =
+                "Cancel Booking";
+        }
+
+        if (confirmButton) {
+            confirmButton.textContent =
+                "Cancel Booking";
+        }
+
+    }
+
+    /* Pending booking = Reject */
+    else {
+
+        if (modalTitle) {
+            modalTitle.textContent =
+                "Reject Booking";
+        }
+
+        if (confirmButton) {
+            confirmButton.textContent =
+                "Reject Booking";
+        }
+
+    }
 
     rejectModal.classList.add("show");
 

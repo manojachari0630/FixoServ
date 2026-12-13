@@ -1,656 +1,1034 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+/* =========================================================
+   FIXOSERV — SHARED NAVBAR
+   CLEAN FINAL VERSION
+   ========================================================= */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+:root {
+
+    --fs-blue: #2563eb;
+    --fs-blue-dark: #1d4ed8;
+
+    --fs-dark: #111827;
+    --fs-text: #334155;
+
+    --fs-white: #ffffff;
+    --fs-border: #e5e7eb;
+
+    --fs-hover: #f3f6fb;
+
+    --fs-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.12);
 }
 
-html{
-    scroll-behavior:smooth;
-}
 
-body{
-    background:#f8fafc;
-}
+/* =========================================================
+   NAVBAR
+   ========================================================= */
 
-header{
-    width:100%;
-    position:sticky;
-    top:0;
-    left:0;
-    z-index:1000;
-    background:#fff;
-    box-shadow:0 5px 20px rgba(0,0,0,.08);
-}
+#navbar {
 
-.navbar{
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    padding:18px 80px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
 
 }
 
-.logo a{
 
-    text-decoration:none;
+.fs-navbar {
 
-    font-size:34px;
+    width: 100%;
 
-    color:#2563eb;
+    margin: 0;
+    padding: 0;
 
-    font-weight:700;
+    position: relative;
 
-}
+    background: #ffffff;
 
-.nav-links{
+    border-bottom: 1px solid var(--fs-border);
 
-    display:flex;
+    box-shadow:
+        0 3px 14px rgba(15, 23, 42, 0.06);
 
-    align-items:center;
+    z-index: 99999;
 
-    justify-content:center;
-
-    gap:45px;
-
-    list-style:none;
-
-    flex:1;
-
-    margin:0;
+    font-family:
+        "Poppins",
+        Arial,
+        Helvetica,
+        sans-serif;
 
 }
 
-.nav-links li{
 
-    list-style:none;
+/* =========================================================
+   NAVBAR CONTAINER
+   ========================================================= */
 
-}
+.fs-navbar-container {
 
-.nav-links a{
+    width: min(
+        1200px,
+        calc(100% - 40px)
+    );
 
-    text-decoration:none;
+    height: 76px;
 
-    color:#334155;
+    margin: 0 auto;
+    padding: 0;
 
-    font-weight:500;
+    position: relative;
 
-    transition:.3s;
-
-}
-
-.nav-links a:hover{
-
-    color:#2563eb;
-
-}
-
-.active{
-
-    color:#2563eb;
+    display: flex;
+    align-items: center;
 
 }
 
-.book-btn{
 
-    text-decoration:none;
+/* =========================================================
+   LOGO
+   ========================================================= */
 
-    color:#fff;
+.fs-logo {
 
-    background:#2563eb;
+    position: absolute;
 
-    padding:13px 28px;
+    left: 0;
+    top: 50%;
 
-    border-radius:8px;
+    transform:
+        translateY(-50%);
 
-    transition:.3s;
+    display: inline-flex;
 
-    font-weight:600;
+    align-items: center;
 
-}
+    gap: 9px;
 
-.book-btn:hover{
+    text-decoration: none;
 
-    background:#1d4ed8;
+    white-space: nowrap;
 
-}
-
-/*====================================
-ACCOUNT AREA
-====================================*/
-
-.account-area{
-
-    min-width:180px;
-
-    display:flex;
-
-    justify-content:flex-end;
-
-    align-items:center;
-
-    position:relative;
+    z-index: 2;
 
 }
 
-/*====================================
-LOGIN
-====================================*/
 
-.login-btn{
+.fs-logo-image {
 
-    color:#2563eb;
+    width: 42px;
+    height: 42px;
 
-    font-weight:600;
+    display: block;
 
-    text-decoration:none;
-
-    transition:.3s;
+    object-fit: contain;
 
 }
 
-.login-btn:hover{
 
-    color:#1d4ed8;
+.fs-logo-text {
 
-}
+    font-size: 23px;
 
-/*====================================
-REGISTER
-====================================*/
+    font-weight: 800;
 
-.register-btn{
+    line-height: 1;
 
-    background:#2563eb;
-
-    color:#fff;
-
-    padding:10px 22px;
-
-    border-radius:10px;
-
-    text-decoration:none;
-
-    font-weight:600;
-
-    transition:.3s;
+    letter-spacing:
+        -0.5px;
 
 }
 
-.register-btn:hover{
 
-    background:#1d4ed8;
+.fs-logo-fixo {
 
-}
-
-/*====================================
-MENU BUTTON
-====================================*/
-
-#menuBtn{
-
-    width:48px;
-
-    height:48px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#2563eb;
-
-    color:white;
-
-    cursor:pointer;
-
-    font-size:18px;
-
-    transition:.3s;
+    color: #18233a;
 
 }
 
-#menuBtn:hover{
 
-    background:#1d4ed8;
+.fs-logo-serv {
 
-}
-
-/*====================================
-DROPDOWN
-====================================*/
-
-#menuDropdown{
-
-    position:absolute;
-
-    top:65px;
-
-    right:0;
-
-    width:240px;
-
-    background:white;
-
-    border-radius:15px;
-
-    box-shadow:0 15px 35px rgba(0,0,0,.15);
-
-    overflow:hidden;
-
-    display:none;
-
-    z-index:9999;
+    color: var(--fs-blue);
 
 }
 
-#menuDropdown a{
 
-    display:flex;
+/* =========================================================
+   DESKTOP NAVIGATION
+   ========================================================= */
 
-    align-items:center;
+.fs-nav-links {
 
-    gap:12px;
+    position: absolute;
 
-    padding:16px 22px;
+    left: 50%;
+    top: 50%;
 
-    color:#333;
+    transform:
+        translate(-50%, -50%);
 
-    text-decoration:none;
+    display: flex;
 
-    transition:.3s;
+    align-items: center;
 
-}
+    justify-content: center;
 
-#menuDropdown a:hover{
+    gap: 34px;
 
-    background:#f3f6ff;
-
-    color:#2563eb;
-
-}
-
-/* ==========================
-PROFILE MODAL
-========================== */
-
-.profile-modal{
-
-    display:none;
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:100%;
-
-    height:100%;
-
-    background:rgba(0,0,0,.45);
-
-    backdrop-filter:blur(8px);
-
-    justify-content:center;
-
-    align-items:center;
-
-    z-index:99999;
+    white-space: nowrap;
 
 }
 
-.profile-box{
 
-    width:480px;
+.fs-nav-links a {
 
-    max-width:90%;
+    position: relative;
 
-    background:#fff;
+    height: 76px;
 
-    border-radius:20px;
+    display: inline-flex;
 
-    padding:30px;
+    align-items: center;
 
-    box-shadow:0 25px 50px rgba(0,0,0,.2);
+    padding: 0;
 
-    animation:popup .25s ease;
+    color: var(--fs-text);
 
-    position:relative;
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        color .2s ease;
 
 }
 
-@keyframes popup{
 
-    from{
+.fs-nav-links a:hover {
 
-        transform:scale(.8);
+    color: var(--fs-blue);
 
-        opacity:0;
+}
+
+
+.fs-nav-links a.active {
+
+    color: var(--fs-blue);
+
+}
+
+
+.fs-nav-links a.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 18px;
+
+    height: 2px;
+
+    border-radius: 20px;
+
+    background: var(--fs-blue);
+
+}
+
+
+/* =========================================================
+   ACCOUNT AREA
+   ========================================================= */
+
+.account-area {
+
+    position: absolute;
+
+    right: 0;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    min-height: 46px;
+
+    z-index: 3;
+
+}
+
+
+/* =========================================================
+   GUEST LOGIN / REGISTER
+   ========================================================= */
+
+#guestMenu {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.fs-login-btn,
+.fs-register-btn {
+
+    height: 40px;
+
+    padding: 0 16px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition:
+        .2s ease;
+
+}
+
+
+.fs-login-btn {
+
+    color: var(--fs-blue);
+
+    background: #ffffff;
+
+    border: 1px solid var(--fs-blue);
+
+}
+
+
+.fs-login-btn:hover {
+
+    color: #ffffff;
+
+    background: var(--fs-blue);
+
+}
+
+
+.fs-register-btn {
+
+    color: #ffffff;
+
+    background: var(--fs-blue);
+
+    border: 1px solid var(--fs-blue);
+
+}
+
+
+.fs-register-btn:hover {
+
+    background: var(--fs-blue-dark);
+
+    border-color:
+        var(--fs-blue-dark);
+
+}
+
+
+/* =========================================================
+   USER MENU
+   ========================================================= */
+
+#userMenu {
+
+    position: relative;
+
+    display: none;
+
+}
+
+
+/* =========================================================
+   DESKTOP ACCOUNT BUTTON
+   ========================================================= */
+
+#menuBtn {
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: var(--fs-dark);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+
+}
+
+
+#menuBtn:hover {
+
+    background: var(--fs-blue);
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+/* =========================================================
+   HAMBURGER ICON
+   ========================================================= */
+
+.menu-icon {
+
+    width: 20px;
+    height: 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content:
+        space-between;
+
+}
+
+
+.menu-icon span {
+
+    width: 100%;
+    height: 2px;
+
+    display: block;
+
+    background: #ffffff;
+
+    border-radius: 10px;
+
+}
+
+
+/* =========================================================
+   DESKTOP DROPDOWN
+   ========================================================= */
+
+#menuDropdown {
+
+    position: absolute;
+
+    top: calc(100% + 12px);
+
+    right: 0;
+
+    width: 225px;
+
+    padding: 8px;
+
+    background: #ffffff;
+
+    border:
+        1px solid var(--fs-border);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 15px 35px rgba(
+            15,
+            23,
+            42,
+            .14
+        );
+
+    display: none;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+        translateY(-6px);
+
+    transition:
+        opacity .18s ease,
+        transform .18s ease,
+        visibility .18s ease;
+
+}
+
+
+#menuDropdown.show {
+
+    display: block;
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateY(0);
+
+}
+
+
+#menuDropdown a {
+
+    width: 100%;
+
+    min-height: 43px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border-radius: 8px;
+
+    color: var(--fs-text);
+
+    background: transparent;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+#menuDropdown a:hover {
+
+    color: var(--fs-blue);
+
+    background:
+        var(--fs-hover);
+
+}
+
+
+#menuDropdown a i {
+
+    width: 18px;
+
+    color: var(--fs-blue);
+
+    text-align: center;
+
+}
+
+
+/* =========================================================
+   AUTH STATES
+   ========================================================= */
+
+.account-area.auth-pending
+#guestMenu,
+.account-area.auth-pending
+#userMenu {
+
+    visibility: hidden;
+
+}
+
+
+.account-area.auth-guest
+#guestMenu {
+
+    display: flex;
+
+}
+
+
+.account-area.auth-guest
+#userMenu {
+
+    display: none;
+
+}
+
+
+.account-area.auth-user
+#guestMenu {
+
+    display: none;
+
+}
+
+
+.account-area.auth-user
+#userMenu {
+
+    display: block;
+
+}
+
+
+/* =========================================================
+   MOBILE HAMBURGER
+   ========================================================= */
+
+#mobileMenuBtn {
+
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    background: var(--fs-dark);
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    outline: none;
+
+    position: absolute;
+
+    right: 0;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    z-index: 5;
+
+    transition:
+        background .2s ease;
+
+}
+
+
+#mobileMenuBtn:hover {
+
+    background:
+        var(--fs-blue);
+
+}
+
+
+/* =========================================================
+   MOBILE NAVIGATION
+   ========================================================= */
+
+#mobileNav {
+
+    display: none;
+
+    width: 100%;
+
+    padding: 12px 18px 20px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-top:
+        1px solid var(--fs-border);
+
+    box-shadow:
+        0 12px 25px rgba(
+            15,
+            23,
+            42,
+            .08
+        );
+
+}
+
+
+#mobileNav.show {
+
+    display: block;
+
+}
+
+
+/* =========================================================
+   MOBILE LINKS
+   ========================================================= */
+
+.fs-mobile-links {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+}
+
+
+.fs-mobile-links a {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    align-items: center;
+
+    color: var(--fs-dark);
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+}
+
+
+.fs-mobile-links a:hover {
+
+    color: var(--fs-blue);
+
+    background:
+        var(--fs-hover);
+
+}
+
+
+.fs-mobile-links a.active {
+
+    color: var(--fs-blue);
+
+    background:
+        #eef4ff;
+
+}
+
+
+/* =========================================================
+   MOBILE DIVIDER
+   ========================================================= */
+
+.mobile-menu-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    margin: 12px 0;
+
+    background:
+        var(--fs-border);
+
+}
+
+
+/* =========================================================
+   MOBILE ACCOUNT MENU
+   ========================================================= */
+
+.fs-mobile-account-menu {
+
+    display: none;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+}
+
+
+.fs-mobile-account-menu a {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--fs-dark);
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+}
+
+
+.fs-mobile-account-menu a:hover {
+
+    color: var(--fs-blue);
+
+    background:
+        var(--fs-hover);
+
+}
+
+
+.fs-mobile-account-menu a i {
+
+    width: 22px;
+
+    color: var(--fs-blue);
+
+    text-align: center;
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .fs-navbar-container {
+
+        width: 100%;
+
+        height: 68px;
+
+        min-height: 68px;
+
+        padding: 0 18px;
 
     }
 
-    to{
 
-        transform:scale(1);
+    .fs-logo {
 
-        opacity:1;
+        left: 18px;
+
+    }
+
+
+    .fs-logo-image {
+
+        width: 37px;
+        height: 37px;
+
+    }
+
+
+    .fs-logo-text {
+
+        font-size: 21px;
+
+    }
+
+
+    .fs-nav-links {
+
+        display: none;
+
+    }
+
+
+    .account-area {
+
+        display: none !important;
+
+    }
+
+
+    #mobileMenuBtn {
+
+        display: flex;
+
+        right: 18px;
+
+    }
+
+
+    #mobileNav {
+
+        display: none;
+
+    }
+
+
+    #mobileNav.show {
+
+        display: block;
 
     }
 
 }
 
-#closeProfile{
 
-    position:absolute;
+/* =========================================================
+   DESKTOP SAFETY
+   ========================================================= */
 
-    right:20px;
+@media (min-width: 851px) {
 
-    top:15px;
+    #mobileMenuBtn {
 
-    font-size:28px;
+        display: none !important;
 
-    cursor:pointer;
-
-    color:#666;
-
-}
-
-.profile-box h2{
-
-    text-align:center;
-
-    margin-bottom:20px;
-
-}
-
-.profile-image{
-
-    text-align:center;
-
-    font-size:90px;
-
-    color:#2563eb;
-
-    margin-bottom:20px;
-
-}
-
-.profile-details{
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:12px;
-
-    margin-top:20px;
-
-}
-
-.profile-details label{
-
-    font-weight:600;
-
-    color:#222;
-
-    font-size:15px;
-
-}
-
-.profile-details input{
-
-    width:100%;
-
-    padding:12px 15px;
-
-    border:1px solid #dcdcdc;
-
-    border-radius:10px;
-
-    font-size:15px;
-
-    outline:none;
-
-    box-sizing:border-box;
-
-}
-
-.profile-details input:focus{
-
-    border-color:#2563eb;
-
-}
-
-.profile-details input[readonly]{
-
-    background:#f4f4f4;
-
-    cursor:not-allowed;
-
-}
-
-.profile-buttons{
-
-    margin-top:25px;
-
-    display:flex;
-
-    gap:15px;
-
-}
-
-.profile-buttons button{
-
-    flex:1;
-
-    padding:12px;
-
-    border:none;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    font-size:15px;
-
-    font-weight:600;
-
-}
-
-#editProfileBtn{
-
-    background:#2563eb;
-
-    color:white;
-
-}
-
-#closeProfileBtn{
-
-    background:#ececec;
-
-}
-
-.password-box{
-
-    position:relative;
-
-}
-
-.password-box input{
-
-    width:100%;
-
-    padding-right:45px;
-
-}
-
-.password-box i{
-
-    position:absolute;
-
-    right:15px;
-
-    top:50%;
-
-    transform:translateY(-50%);
-
-    cursor:pointer;
-
-    color:#666;
-
-}
-/* ==========================
-HIDE MOBILE NAVIGATION ON DESKTOP
-========================== */
-
-#mobileNav{
-    display:none;
-}
-
-/* ===========================================
-PROFILE & PASSWORD MOBILE
-=========================================== */
-
-@media screen and (max-width:768px){
-
-    .profile-box{
-        width:95%;
-        max-width:95%;
-        padding:20px;
-        border-radius:18px;
     }
 
-    .profile-box h2{
-        font-size:24px;
-        margin-bottom:15px;
-    }
 
-    .profile-image{
-        font-size:70px;
-        margin-bottom:15px;
-    }
+    #mobileNav {
 
-    .profile-details{
-        gap:10px;
-    }
-
-    .profile-details input{
-        padding:12px;
-        font-size:15px;
-    }
-
-    .profile-buttons{
-        flex-direction:column;
-        gap:12px;
-    }
-
-    .profile-buttons button{
-        width:100%;
-        padding:14px;
-    }
-
-    #closeProfile{
-        font-size:24px;
-        right:15px;
-        top:12px;
-    }
-
-    .password-box input{
-        padding-right:45px;
-    }
-
-    .password-box i{
-        right:15px;
-    }
-
-}
-
-/* ===========================================
-TOAST NOTIFICATION
-=========================================== */
-
-#toast{
-
-    position:fixed;
-
-    top:25px;
-
-    right:25px;
-
-    min-width:320px;
-
-    max-width:380px;
-
-    padding:18px 22px;
-
-    background:#22c55e;
-
-    color:#fff;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    border-radius:14px;
-
-    box-shadow:0 15px 35px rgba(0,0,0,.18);
-
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
-    transform:translateX(420px);
-
-    transition:.35s ease;
-
-    z-index:999999;
-
-}
-
-#toast.show{
-
-    transform:translateX(0);
-
-}
-
-#toast.error{
-
-    background:#ef4444;
-
-}
-
-#toast i{
-
-    font-size:20px;
-
-}
-
-@media(max-width:768px){
-
-    #toast{
-
-        top:15px;
-
-        left:15px;
-
-        right:15px;
-
-        min-width:auto;
-
-        max-width:none;
-
-        width:auto;
+        display: none !important;
 
     }
 
 }
 
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .fs-navbar-container {
+
+        height: 64px;
+
+        min-height: 64px;
+
+        padding: 0 14px;
+
+    }
+
+
+    .fs-logo {
+
+        left: 14px;
+
+    }
+
+
+    .fs-logo-image {
+
+        width: 35px;
+        height: 35px;
+
+    }
+
+
+    .fs-logo-text {
+
+        font-size: 20px;
+
+    }
+
+
+    #mobileMenuBtn {
+
+        right: 14px;
+
+        width: 42px;
+        height: 42px;
+
+    }
+
+
+    #mobileNav {
+
+        padding:
+            10px 14px 18px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMOOTH PAGE NAVIGATION
+   ========================================================= */
+
+html {
+    view-transition-name: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 180ms;
+}
+
+
+/* Keep shared navbar visually stable */
+#navbar {
+    view-transition-name: fixoserv-navbar;
+}
+
+
+/* Prevent accidental interaction while page changes */
+body.fs-page-loading {
+    cursor: progress;
+}
+
+#navbar.navbar-loading {
+    min-height: 76px;
+}
+
+@media (max-width: 850px) {
+    #navbar.navbar-loading {
+        min-height: 68px;
+    }
+}
+
+@media (max-width: 480px) {
+    #navbar.navbar-loading {
+        min-height: 64px;
+    }
+}

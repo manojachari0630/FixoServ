@@ -891,3 +891,51 @@ body{
     background: #1d4ed8;
 
 }
+
+/* =========================================
+   FIXOSERV LOGIN BRAND
+   ========================================= */
+
+.login-card .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.login-card .logo img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+}
+
+.login-card .logo h2 {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.login-card .logo .fixo {
+    color: #111827;
+}
+
+.login-card .logo .serv {
+    color: #2563eb;
+}
+
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .login-card .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .login-card .logo h2 {
+        font-size: 28px;
+    }
+
+}

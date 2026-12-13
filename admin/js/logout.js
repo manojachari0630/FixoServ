@@ -1,43 +1,31 @@
 import { logoutUser } from "../../firebase/auth.js";
 
-const logoutButtons = [
+document.addEventListener("click", async (e) => {
 
-    document.getElementById("logoutBtn"),
-
-    document.getElementById("sidebarLogout")
-
-];
-
-logoutButtons.forEach(button => {
+    const button = e.target.closest("#logoutBtn, #sidebarLogout");
 
     if (!button) return;
 
-    button.addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-        e.preventDefault();
+    const confirmLogout = confirm(
+        "Are you sure you want to logout?"
+    );
 
-        const confirmLogout = confirm(
-            "Are you sure you want to logout?"
-        );
+    if (!confirmLogout) return;
 
-        if (!confirmLogout) return;
+    try {
 
-        try {
+        await logoutUser();
 
-            await logoutUser();
+        window.location.href = "../../login.html";
 
-            window.location.href = "../../login.html";
+    } catch (error) {
 
-        }
+        console.error("Logout failed:", error);
+        alert("Logout failed.");
 
-        catch (error) {
-
-            console.error(error);
-
-            alert("Logout failed.");
-
-        }
-
-    });
+    }
 
 });

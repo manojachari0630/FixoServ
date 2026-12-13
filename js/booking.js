@@ -7,9 +7,12 @@ import {
     getDocs
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
+
 import {
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+
 const bookingsRef = collection(db, "bookings");
 
 /*=========================================
@@ -76,6 +79,12 @@ const successPopup = document.getElementById("successPopup");
 
 let current = 0;
 
+/* Prevent multiple booking submissions */
+let isSubmitting = false;
+
+const confirmButton =
+    form?.querySelector('button[type="submit"]');
+
 /*=========================================
 SHOW STEP
 =========================================*/
@@ -105,6 +114,287 @@ function showStep(index) {
     updateSummary();
 
 }
+
+/*=========================================
+CURRENT LOCATION
+=========================================*/
+
+const useLocationBtn =
+    document.getElementById("useLocationBtn");
+
+const locationStatus =
+    document.getElementById("locationStatus");
+
+const locationMapLink =
+    document.getElementById("locationMapLink");
+
+
+let detectedLatitude = null;
+let detectedLongitude = null;
+let detectedLocationLink = "";
+
+
+if (useLocationBtn) {
+
+    useLocationBtn.addEventListener("click", function () {
+
+        if (!navigator.geolocation) {
+
+            locationStatus.textContent =
+                "Location is not supported by this browser.";
+
+            locationStatus.className =
+                "location-status error";
+
+            return;
+
+        }
+
+
+        locationStatus.textContent =
+            "Getting your current location...";
+
+        locationStatus.className =
+            "location-status";
+
+        useLocationBtn.disabled = true;
+
+        useLocationBtn.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Getting Location...';
+
+
+        navigator.geolocation.getCurrentPosition(
+
+            async function (position) {
+
+                detectedLatitude =
+                    position.coords.latitude;
+
+                detectedLongitude =
+                    position.coords.longitude;
+
+
+                /* ===============================
+                   GOOGLE MAPS LOCATION LINK
+                =============================== */
+
+                detectedLocationLink =
+                    `https://www.google.com/maps?q=${detectedLatitude},${detectedLongitude}`;
+
+
+                if (locationMapLink) {
+
+                    locationMapLink.href =
+                        detectedLocationLink;
+
+                    locationMapLink.classList.add("show");
+
+                }
+
+
+                /* ===============================
+                   REVERSE GEOCODING
+                =============================== */
+
+                try {
+
+                    const response = await fetch(
+                        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${detectedLatitude}&lon=${detectedLongitude}`
+                    );
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Address lookup failed."
+                        );
+
+                    }
+
+
+                    const data =
+                        await response.json();
+
+                    const address =
+                        data.address || {};
+
+
+                    /* STREET / COLONY */
+
+                    const street =
+                        address.road ||
+                        address.neighbourhood ||
+                        address.suburb ||
+                        address.residential ||
+                        address.village ||
+                        "";
+
+
+                    /* CITY */
+
+                    const city =
+                        address.city ||
+                        address.town ||
+                        address.municipality ||
+                        address.county ||
+                        address.village ||
+                        "";
+
+
+                    /* PINCODE */
+
+                    const pincode =
+                        address.postcode ||
+                        "";
+
+
+                    /* ===============================
+                       FILL EXISTING ADDRESS FIELDS
+                    =============================== */
+
+                    const streetInput =
+                        document.getElementById("street");
+
+                    const cityInput =
+                        document.getElementById("city");
+
+                    const pincodeInput =
+                        document.getElementById("pincode");
+
+
+                    if (streetInput) {
+
+                        streetInput.value =
+                            street;
+
+                    }
+
+
+                    if (cityInput) {
+
+                        cityInput.value =
+                            city;
+
+                    }
+
+
+                    if (pincodeInput) {
+
+                        pincodeInput.value =
+                            pincode;
+
+                    }
+
+
+                    /* ===============================
+                       SUCCESS MESSAGE
+                    =============================== */
+
+                    locationStatus.textContent =
+                        "✓ Location detected and address filled successfully.";
+
+                    locationStatus.className =
+                        "location-status success";
+
+
+                    /* Update booking summary */
+
+                    updateSummary();
+
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "LOCATION ADDRESS ERROR:",
+                        error
+                    );
+
+
+                    locationStatus.textContent =
+                        "Location detected, but address could not be found. Please enter the address manually.";
+
+                    locationStatus.className =
+                        "location-status error";
+
+                }
+
+
+                /* Restore button */
+
+                useLocationBtn.disabled = false;
+
+                useLocationBtn.innerHTML =
+                    '<i class="fa-solid fa-location-crosshairs"></i> Use My Location';
+
+            },
+
+
+            function (error) {
+
+                console.error(
+                    "LOCATION ERROR:",
+                    error
+                );
+
+
+                if (error.code === 1) {
+
+                    locationStatus.textContent =
+                        "Location permission denied. Please allow location access.";
+
+                }
+
+                else if (error.code === 2) {
+
+                    locationStatus.textContent =
+                        "Your location could not be determined.";
+
+                }
+
+                else if (error.code === 3) {
+
+                    locationStatus.textContent =
+                        "Location request timed out. Please try again.";
+
+                }
+
+                else {
+
+                    locationStatus.textContent =
+                        "Unable to get your location.";
+
+                }
+
+
+                locationStatus.className =
+                    "location-status error";
+
+
+                useLocationBtn.disabled =
+                    false;
+
+
+                useLocationBtn.innerHTML =
+                    '<i class="fa-solid fa-location-crosshairs"></i> Use My Location';
+
+            },
+
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+
+        );
+
+    });
+
+}
+
+
 
 /*=========================================
 VALIDATION
@@ -259,7 +549,7 @@ email.addEventListener("blur", function () {
     if (this.value === "") return;
 
     const pattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+         /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!pattern.test(this.value)) {
 
@@ -304,104 +594,209 @@ form.addEventListener("submit", async function (e) {
 
     e.preventDefault();
 
-    if (!requireAuth()) return;
+    /* Prevent double click / repeated submission */
+    if (isSubmitting) {
+        return;
+    }
+
+    if (!requireAuth()) {
+        return;
+    }
+
     if (!validateStep(current)) {
         return;
     }
 
+    const checked =
+        document.querySelectorAll(
+            'input[name="service"]:checked'
+        );
+
+    if (checked.length === 0) {
+
+        alert("Please select at least one service.");
+
+        return;
+    }
+
+    /* Lock submission */
+    isSubmitting = true;
+
+    if (confirmButton) {
+
+        confirmButton.disabled = true;
+
+        confirmButton.textContent =
+            "Booking...";
+
+    }
+
     try {
 
-    const checked =
-document.querySelectorAll('input[name="service"]:checked');
-
-if (checked.length === 0) {
-
-    alert("Please select at least one service.");
-
-    return;
-
-}
-
-        const bookingId = await generateBookingID();
+        const bookingId =
+            await generateBookingID();
 
         const services =
-            [...document.querySelectorAll('input[name="service"]:checked')]
-            .map(service => service.value);
+            [...checked]
+                .map(service => service.value);
+
+        /* ===============================
+           CREATE BOOKING
+        =============================== */
 
         await addDoc(bookingsRef, {
 
-            userId: currentUser.uid,
+            userId:
+                currentUser.uid,
 
-userEmail: currentUser.email,
+            userEmail:
+                currentUser.email,
 
-            bookingId: bookingId,
+            bookingId:
+                bookingId,
 
-            customerName: document.getElementById("name").value,
+            customerName:
+                document.getElementById("name").value,
 
-            phone: document.getElementById("phone").value,
+            phone:
+                document.getElementById("phone").value,
 
-            whatsapp: document.getElementById("whatsapp").value,
+            whatsapp:
+                document.getElementById("whatsapp").value,
 
-            email: document.getElementById("email").value,
+            email:
+                document.getElementById("email").value,
 
-            services: services,
+            services:
+                services,
 
-            house: document.getElementById("house").value,
+           house:
+    document.getElementById("house").value,
 
-            street: document.getElementById("street").value,
+street:
+    document.getElementById("street").value,
 
-            city: document.getElementById("city").value,
+city:
+    document.getElementById("city").value,
 
-            pincode: document.getElementById("pincode").value,
+pincode:
+    document.getElementById("pincode").value,
 
-            preferredDate: document.getElementById("date").value,
+latitude:
+    detectedLatitude,
 
-            preferredTime: document.getElementById("time").value,
+longitude:
+    detectedLongitude,
 
-            problem: document.getElementById("problem").value,
+locationLink:
+    detectedLocationLink,
 
-            status: "Pending",
+            preferredDate:
+                document.getElementById("date").value,
 
-            createdAt: serverTimestamp()
+            preferredTime:
+                document.getElementById("time").value,
+
+            problem:
+                document.getElementById("problem").value,
+
+            status:
+                "Pending",
+
+            createdAt:
+                serverTimestamp()
 
         });
 
+        /* ===============================
+           NOTIFICATION
+           =============================== */
 
-        await addDoc(collection(db, "notifications"), {
+        try {
 
-    type: "booking",
+            await addDoc(
+                collection(db, "notifications"),
+                {
 
-    bookingId: bookingId,
+                    type:
+                        "booking",
 
-    customerName: document.getElementById("name").value,
+                    bookingId:
+                        bookingId,
 
-    message:
-        document.getElementById("name").value +
-        " booked " +
-        services.join(", "),
+                    customerName:
+                        document.getElementById("name").value,
 
-    read: false,
+                    message:
+                        document.getElementById("name").value +
+                        " booked " +
+                        services.join(", "),
 
-    createdAt: serverTimestamp()
+                    read:
+                        false,
 
-});
+                    createdAt:
+                        serverTimestamp()
 
-        document.getElementById("bookingId").textContent = bookingId;
+                }
+            );
 
-        successPopup.style.display = "flex";
+        }
+        catch (notificationError) {
+
+            /*
+              The booking was already created.
+              Do NOT tell the user the booking failed.
+            */
+
+            console.warn(
+                "Notification creation failed:",
+                notificationError
+            );
+
+        }
+
+        /* ===============================
+           SHOW SUCCESS
+        =============================== */
+
+        document.getElementById(
+            "bookingId"
+        ).textContent = bookingId;
+
+        successPopup.style.display =
+            "flex";
 
     }
 
     catch (error) {
 
-        console.error(error);
+        console.error(
+            "BOOKING ERROR:",
+            error
+        );
 
-        alert("Booking failed. Please try again.");
+        alert(
+            "Booking failed. Please try again."
+        );
+
+        /* Allow retry only when booking
+           itself failed */
+
+        isSubmitting = false;
+
+        if (confirmButton) {
+
+            confirmButton.disabled = false;
+
+            confirmButton.textContent =
+                "Confirm Booking";
+
+        }
 
     }
 
 });
-
 /*=========================================
 RESET
 =========================================*/

@@ -12,10 +12,8 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/voice-assistant.css">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
@@ -23,127 +21,8 @@
 
     <!-- ===================== NAVBAR ===================== -->
 
-<header>
 
-    <nav class="navbar">
-
-        <!-- Logo -->
-        <div class="logo">
-            <a href="index.html">FIXOSERV</a>
-        </div>
-
-        <!-- Desktop Navigation -->
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="booking.html">Booking</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-
-        <!-- Right Side -->
-        <div class="account-area">
-
-            <!-- Before Login -->
-            <div id="guestMenu">
-                <a href="login.html" class="login-btn">Login</a>
-                <a href="register.html" class="register-btn">Register</a>
-            </div>
-
-            <!-- After Login -->
-            <div id="userMenu" style="display:none;">
-
-                <button id="menuBtn">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-
-                <div id="menuDropdown">
-
-                    <a href="#" id="profileBtn">
-                        <i class="fa-solid fa-user"></i>
-                        My Profile
-                    </a>
-
-                    <a href="my-bookings.html">
-                        <i class="fa-solid fa-calendar-check"></i>
-                        My Bookings
-                    </a>
-
-                    <a href="#" id="changePasswordBtn">
-                        <i class="fa-solid fa-lock"></i>
-                        Change Password
-                    </a>
-
-                    <a href="#" id="logoutBtn">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        Logout
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
-
-    <!-- Mobile Navigation -->
-
-    <div id="mobileNav">
-
-        <a href="index.html">Home</a>
-
-        <a href="about.html">About</a>
-
-        <a href="services.html">Services</a>
-
-        <a href="booking.html">Booking</a>
-
-        <a href="contact.html">Contact</a>
-
-        <hr>
-
-        <div id="mobileGuestMenu">
-
-            <a href="login.html">
-                <i class="fa-solid fa-right-to-bracket"></i>
-                Login
-            </a>
-
-            <a href="register.html">
-                <i class="fa-solid fa-user-plus"></i>
-                Register
-            </a>
-
-        </div>
-
-        <div id="mobileUserMenu" style="display:none;">
-
-            <a href="#" id="mobileProfileBtn">
-                <i class="fa-solid fa-user"></i>
-                My Profile
-            </a>
-
-            <a href="my-bookings.html">
-                <i class="fa-solid fa-calendar-check"></i>
-                My Bookings
-            </a>
-
-            <a href="#" id="mobilePasswordBtn">
-                <i class="fa-solid fa-lock"></i>
-                Change Password
-            </a>
-
-            <a href="#" id="mobileLogoutBtn">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                Logout
-            </a>
-
-        </div>
-
-    </div>
-
-</header>
+<main id="pageContent">
 
     <!-- ===================== HERO ===================== -->
 
@@ -193,12 +72,21 @@
 
         <div class="hero-image">
 
-            <img src="images/hero.jpg"
-                alt="FixoServ Home Services">
+            <video
+    class="hero-video"
+    autoplay
+    muted
+    loop
+    playsinline
+>
+    <source src="/videos/hero-video.mp4" type="video/mp4">
+</video>
 
         </div>
 
     </section>
+
+    </main>
 
     <!-- ===================== SERVICES ===================== -->
 
@@ -499,130 +387,45 @@
     </section>
         <!-- ================= FOOTER ================= -->
 
-    <footer>
-
-        <div class="footer-container">
-
-            <div class="footer-box">
-
-                <h2>FixoServ</h2>
-
-                <p>
-
-                    FixoServ is your trusted platform for reliable home
-                    and commercial services. We connect customers with
-                    experienced professionals to deliver quality work,
-                    affordable pricing and excellent customer service.
-
-                </p>
-
-            </div>
-
-            <div class="footer-box">
-
-                <h3>Quick Links</h3>
-
-                <ul>
-
-                    <li><a href="index.html">Home</a></li>
-
-                    <li><a href="about.html">About</a></li>
-
-                    <li><a href="services.html">Services</a></li>
-
-                    <li><a href="booking.html">Booking</a></li>
-
-                    <li><a href="contact.html">Contact</a></li>
-
-                </ul>
-
-            </div>
-
-            <div class="footer-box">
-
-                <h3>Our Services</h3>
-
-                <ul>
-
-                    <li>Carpentry</li>
-
-                    <li>Electrical</li>
-
-                    <li>Plumbing</li>
-
-                    <li>Painting</li>
-
-                    <li>Building Maintenance</li>
-
-                    <li>Aluminium Works</li>
-
-                </ul>
-
-            </div>
-
-            <div class="footer-box">
-
-                <h3>Contact</h3>
-
-                
-
-                <p>
-
-                    <i class="fa-solid fa-phone"></i>
-
-                    +91 8179570932
-
-                </p>
-
-                <p>
-
-                    <i class="fa-solid fa-envelope"></i>
-
-                    fixoserv@gmail.com
-
-                </p>
-
-            </div>
-
-        </div>
-
-        <hr>
-
-        <div class="footer-bottom">
-
-            <p>
-
-                © 2026 FixoServ
-
-            </p>
-
-        </div>
-
-    </footer>
+<div id="footer"></div>
 
 
 
     <!-- ================= FLOATING BUTTONS ================= -->
 
-    <!-- WhatsApp -->
+<!-- ================= FLOATING BUTTONS ================= -->
 
-    <a href="https://wa.me/918179570932"
-       class="whatsapp"
-       target="_blank">
+<!-- WhatsApp -->
+<a href="https://wa.me/918179570932"
+   class="fs-floating-whatsapp"
+   target="_blank"
+   aria-label="Chat on WhatsApp">
 
-        <i class="fa-brands fa-whatsapp"></i>
+    <svg viewBox="0 0 24 24"
+         aria-hidden="true"
+         focusable="false">
 
-    </a>
+        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.56 0 .25 5.31.25 11.83c0 2.08.54 4.11 1.57 5.9L.15 24l6.43-1.68a11.82 11.82 0 0 0 5.5 1.36h.01c6.52 0 11.83-5.31 11.83-11.83 0-3.16-1.23-6.13-3.4-8.37ZM12.09 21.7h-.01a9.82 9.82 0 0 1-5.01-1.38l-.36-.21-3.82 1 1.02-3.72-.23-.38a9.82 9.82 0 1 1 8.41 4.69Zm5.39-7.37c-.29-.15-1.71-.84-1.98-.93-.27-.1-.46-.15-.65.15-.19.29-.74.93-.91 1.12-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.49.1-.19.05-.37-.02-.52-.07-.15-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49h-.55c-.19 0-.49.07-.74.37-.25.29-.97.95-.97 2.32s.99 2.69 1.13 2.88c.15.19 1.95 2.98 4.73 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.73.11.53-.08 1.71-.7 1.95-1.37.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34Z"/>
+
+    </svg>
+
+</a>
 
 
-    <!-- Call -->
+<!-- Call -->
+<a href="tel:+918179570932"
+   class="fs-floating-call"
+   aria-label="Call FixoServ">
 
-    <a href="tel:+918179570932"
-       class="call">
+    <svg viewBox="0 0 24 24"
+         aria-hidden="true"
+         focusable="false">
 
-        <i class="fa-solid fa-phone"></i>
+        <path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/>
 
-    </a>
+    </svg>
+
+</a>
 
 <!-- ===========================
 PROFILE MODAL
@@ -691,7 +494,12 @@ PROFILE MODAL
 
     <!-- ================= JAVASCRIPT ================= -->
 
-    <script type="module" src="js/script.js"></script>
+<script type="module" src="js/navbar.js?v=20260922"></script>
+<script type="module" src="js/navigation.js"></script>
+<script type="module" src="js/script.js?v=20260922"></script>
+
+<script src="js/footer.js?v=20260922"></script>
+
 
     <!-- ==========================
 CHANGE PASSWORD MODAL

@@ -21,7 +21,7 @@ HERO
 =========================================*/
 
 .booking-hero{
-height:320px;
+height:220px;
 background:url("../images/booking-banner.jpg") center/cover no-repeat;
 position:relative;
 display:flex;
@@ -29,18 +29,13 @@ justify-content:center;
 align-items:center;
 }
 
-.booking-hero::before{
-content:"";
-position:absolute;
-inset:0;
-background:rgba(0,0,0,.55);
-}
+
 
 .hero-content{
 position:relative;
 z-index:2;
 text-align:center;
-color:#fff;
+color:#0f172a;
 padding:20px;
 }
 
@@ -51,8 +46,9 @@ margin-bottom:15px;
 }
 
 .hero-content p{
-font-size:18px;
-opacity:.9;
+    font-size:18px;
+    color:#334155;
+    opacity:1;
 }
 
 /*=========================================
@@ -60,9 +56,9 @@ PROGRESS BAR
 =========================================*/
 
 .progress-container{
-width:90%;
-max-width:900px;
-margin:50px auto;
+    width:90%;
+    max-width:900px;
+    margin:15px auto 15px;
 }
 
 .progress{
@@ -107,9 +103,9 @@ FORM CONTAINER
 =========================================*/
 
 .booking-section{
-width:92%;
-max-width:900px;
-margin:40px auto 80px;
+    width:92%;
+    max-width:900px;
+    margin:10px auto 50px;
 }
 
 .step-page{
@@ -596,33 +592,25 @@ font-size:55px;
 }
 
 }
-html,
-body {
-    height: 100%;
+/* ==========================
+   BOOKING PAGE LAYOUT
+========================== */
+
+html {
+    min-height: 100%;
 }
 
 body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    min-height: 100%;
 }
 
 .booking-section {
-    flex: 1;
-    height: 800px;
+    width: 92%;
+    max-width: 900px;
+    margin: 20px auto 60px;
 }
 
-footer {
-    width: 100%;
-    margin-top: auto;
-}
-footer{
-    background:#111827;
-    color:white;
-    padding:40px 20px;
-    text-align:center;
-    width:100%;
-}
+
 
 .payment-note{
 
@@ -684,75 +672,7 @@ footer{
 
 }
 
-/* ==========================
-FOOTER
-========================== */
 
-footer{
-
-    background:#0f172a;
-
-    padding:30px 20px;
-
-}
-
-.footer-container{
-
-    max-width:1200px;
-
-    margin:auto;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    text-align:center;
-
-    gap:20px;
-
-}
-
-.footer-container h2,
-.footer-container p{
-
-    flex:1;
-
-    margin:0;
-
-}
-
-.footer-container h2{
-
-    text-align:left;
-
-}
-
-.footer-container p{
-
-    text-align:center;
-
-}
-
-@media(max-width:768px){
-
-.footer-container{
-
-    flex-direction:column;
-
-    gap:12px;
-
-}
-
-.footer-container h2,
-.footer-container p{
-
-    text-align:center;
-
-}
-
-}
 
 /*=========================================
 AUTHENTICATION CHECK
@@ -793,8 +713,7 @@ AUTHENTICATION CHECK
 
 #notAuthMessage {
     display: none;
-    min-height: 400px;
-    display: flex;
+    min-height: 0;
     justify-content: center;
     align-items: center;
     background: #f5f7fb;
@@ -881,8 +800,8 @@ AUTHENTICATION CHECK
 
 #notAuthMessage {
     width: 100%;
-    min-height: 500px;
-    display: flex;
+    min-height: 0;
+    display: none;
     justify-content: center;
     align-items: center;
 }
@@ -902,4 +821,884 @@ AUTHENTICATION CHECK
 
 #bookingForm .step-page {
     width: 100%;
+}
+/* =========================================================
+   BOOKING PAGE - SAME NAVBAR AS HOME / ABOUT / SERVICES
+   ========================================================= */
+
+@media (min-width: 769px) {
+
+    /* SAME NAVBAR HEIGHT */
+    header .navbar {
+        position: relative !important;
+        width: 100% !important;
+        height: 96px !important;
+        min-height: 96px !important;
+
+        display: flex !important;
+        align-items: center !important;
+
+        padding: 0 80px !important;
+        margin: 0 !important;
+
+        box-sizing: border-box !important;
+    }
+
+    /* LOGO - SAME POSITION */
+    header .navbar .logo {
+        position: absolute !important;
+
+        left: 80px !important;
+        right: auto !important;
+
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        display: flex !important;
+        align-items: center !important;
+
+        z-index: 5 !important;
+    }
+
+    /* NAV LINKS - EXACT CENTER */
+    header .navbar .nav-links {
+        position: absolute !important;
+
+        left: 50% !important;
+        right: auto !important;
+
+        top: 50% !important;
+
+        transform: translate(-50%, -50%) !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        gap: 45px !important;
+
+        width: max-content !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        list-style: none !important;
+
+        z-index: 4 !important;
+    }
+
+    header .navbar .nav-links li {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    header .navbar .nav-links a {
+        text-decoration: none !important;
+        color: #334155 !important;
+
+        font-size: 18px !important;
+        font-weight: 500 !important;
+
+        white-space: nowrap !important;
+    }
+
+    header .navbar .nav-links a:hover,
+    header .navbar .nav-links a.active {
+        color: #2563eb !important;
+    }
+
+    
+}
+
+/* =========================================================
+   FIXOSERV — PROFILE / PASSWORD MODALS
+   ========================================================= */
+
+/* -------------------------
+   MODAL BACKDROP
+   ------------------------- */
+
+.profile-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    z-index: 20000;
+}
+
+
+/* -------------------------
+   MODAL BOX
+   ------------------------- */
+
+.profile-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    padding: 32px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.22);
+}
+
+
+/* -------------------------
+   CLOSE ICON
+   ------------------------- */
+
+#closeProfile,
+#closePassword {
+    position: absolute;
+
+    top: 14px;
+    right: 18px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #64748b;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    border-radius: 8px;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+#closeProfile:hover,
+#closePassword:hover {
+    color: #0f172a;
+
+    background: #f1f5f9;
+}
+
+
+/* -------------------------
+   MODAL TITLE
+   ------------------------- */
+
+.profile-box h2 {
+    margin: 0 0 24px;
+
+    color: #0f172a;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+
+/* -------------------------
+   PROFILE IMAGE
+   ------------------------- */
+
+.profile-image {
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eff6ff;
+}
+
+.profile-image i {
+    color: #2563eb;
+
+    font-size: 42px;
+}
+
+
+/* -------------------------
+   PROFILE DETAILS
+   ------------------------- */
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.profile-details label {
+    margin-top: 6px;
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-details input {
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px 13px;
+
+    color: #0f172a;
+
+    background: #ffffff;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.profile-details input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.profile-details input[readonly] {
+    background: #f8fafc;
+
+    color: #64748b;
+}
+
+
+/* -------------------------
+   PASSWORD INPUT
+   ------------------------- */
+
+.password-box {
+    position: relative;
+
+    width: 100%;
+}
+
+.password-box input {
+    padding-right: 46px;
+}
+
+.password-box i {
+    position: absolute;
+
+    top: 50%;
+    right: 14px;
+
+    transform: translateY(-50%);
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.password-box i:hover {
+    color: #2563eb;
+}
+
+
+/* -------------------------
+   FORGOT PASSWORD
+   ------------------------- */
+
+#forgotPasswordLink {
+    display: inline-block;
+
+    margin-top: 6px;
+
+    color: #2563eb !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.4;
+}
+
+
+/* -------------------------
+   MODAL BUTTONS
+   ------------------------- */
+
+.profile-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 26px;
+}
+
+.profile-buttons button {
+    flex: 1;
+
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    border: 1px solid transparent;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Primary */
+
+#saveProfileBtn,
+#updatePasswordBtn {
+    color: #ffffff;
+
+    background: #2563eb;
+
+    border-color: #2563eb;
+}
+
+#saveProfileBtn:hover,
+#updatePasswordBtn:hover {
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-1px);
+}
+
+
+/* Secondary */
+
+#closeProfileBtn,
+#closePasswordBtn {
+    color: #334155;
+
+    background: #ffffff;
+
+    border-color: #cbd5e1;
+}
+
+#closeProfileBtn:hover,
+#closePasswordBtn:hover {
+    background: #f8fafc;
+
+    border-color: #94a3b8;
+}
+
+
+/* -------------------------
+   TOAST
+   ------------------------- */
+
+#toast {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    max-width: min(380px, calc(100vw - 40px));
+
+    padding: 13px 17px;
+
+    color: #ffffff;
+
+    background: #0f172a;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 35px rgba(15, 23, 42, 0.20);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(12px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease;
+
+    z-index: 30000;
+}
+
+#toast.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+#toast.success {
+    background: #15803d;
+}
+
+#toast.error {
+    background: #dc2626;
+}
+
+
+/* -------------------------
+   MOBILE
+   ------------------------- */
+
+@media (max-width: 768px) {
+
+    .profile-modal {
+        padding: 15px;
+    }
+
+    .profile-box {
+        max-width: 100%;
+
+        padding: 26px 20px;
+
+        border-radius: 16px;
+    }
+
+    .profile-box h2 {
+        font-size: 24px;
+    }
+
+    .profile-buttons {
+        flex-direction: column;
+    }
+
+    #toast {
+        right: 14px;
+        left: 14px;
+        bottom: 18px;
+
+        max-width: none;
+    }
+}
+
+/*=========================================
+USE MY LOCATION BUTTON
+=========================================*/
+
+.location-button-wrapper {
+    width: 100%;
+    margin: 14px 0 20px;
+    text-align: center;
+}
+
+.use-location-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 20px;
+
+    border: 1px solid #c9a45c;
+    border-radius: 8px;
+
+    background: #fff;
+    color: #222;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.use-location-btn:hover {
+    background: #c9a45c;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.use-location-btn:active {
+    transform: translateY(0);
+}
+
+.use-location-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.use-location-btn i {
+    font-size: 16px;
+}
+
+.location-status {
+    margin: 8px 0 0;
+
+    font-size: 13px;
+    color: #666;
+
+    min-height: 18px;
+}
+
+
+/*=========================================
+MOBILE
+=========================================*/
+
+@media (max-width: 600px) {
+
+    .location-button-wrapper {
+        margin: 12px 0 18px;
+    }
+
+    .use-location-btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .location-status {
+        font-size: 12px;
+    }
+
+}
+/* =========================================
+   CURRENT LOCATION CONTAINER
+========================================= */
+
+.location-container {
+    width: 100%;
+    margin: 24px 0 10px;
+
+    padding: 20px;
+
+    background: #f8fbff;
+
+    border: 1px solid #dbeafe;
+    border-left: 4px solid #2563eb;
+
+    border-radius: 14px;
+}
+
+
+.location-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+
+.location-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+}
+
+
+.location-text h3 {
+    margin: 0 0 5px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #1e3a8a;
+}
+
+
+.location-text p {
+    margin: 0;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    color: #64748b;
+}
+
+
+/* =========================================
+   USE LOCATION BUTTON
+========================================= */
+
+.use-location-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 16px;
+
+    padding: 11px 18px;
+
+    border: 1px solid #2563eb;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: #fff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.use-location-btn:hover {
+
+    background: #1d4ed8;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 14px rgba(37, 99, 235, 0.2);
+}
+
+
+.use-location-btn:active {
+
+    transform: translateY(0);
+
+}
+
+
+.use-location-btn:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+
+.use-location-btn i {
+
+    font-size: 15px;
+
+}
+
+
+/* =========================================
+   LOCATION STATUS
+========================================= */
+
+.location-status {
+
+    margin: 10px 0 0;
+
+    min-height: 20px;
+
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+
+.location-status.success {
+
+    color: #15803d;
+
+    font-weight: 500;
+}
+
+
+.location-status.error {
+
+    color: #dc2626;
+
+    font-weight: 500;
+}
+
+
+/* =========================================
+   MAP LINK
+========================================= */
+
+.location-map-link {
+
+    display: none;
+
+    align-items: center;
+
+    gap: 7px;
+
+    width: fit-content;
+
+    margin-top: 8px;
+
+    color: #2563eb;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.location-map-link.show {
+
+    display: inline-flex;
+
+}
+
+
+.location-map-link:hover {
+
+    text-decoration: underline;
+
+}
+
+
+.location-map-link i {
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .location-container {
+
+        padding: 17px;
+
+        margin-top: 20px;
+
+    }
+
+
+    .location-content {
+
+        gap: 11px;
+
+    }
+
+
+    .location-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+
+    }
+
+
+    .location-text h3 {
+
+        font-size: 15px;
+
+    }
+
+
+    .location-text p {
+
+        font-size: 12px;
+
+    }
+
+
+    .use-location-btn {
+
+        width: 100%;
+
+        padding: 12px 16px;
+
+    }
+
 }

@@ -478,42 +478,140 @@ footer hr{
 }
 
 /* ==========================================
-   FLOATING BUTTONS
+   FIXOSERV FLOATING BUTTONS
 ========================================== */
 
-.whatsapp,
-.call{
-    position:fixed;
-    width:60px;
-    height:60px;
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    color:#fff;
-    font-size:26px;
-    box-shadow:0 10px 25px rgba(0,0,0,.2);
-    z-index:999;
-    transition:.3s;
+.fs-floating-whatsapp,
+.fs-floating-call {
+
+    position: fixed !important;
+
+    width: 60px !important;
+    height: 60px !important;
+
+    right: 25px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border-radius: 50% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    box-sizing: border-box !important;
+
+    text-decoration: none !important;
+
+    z-index: 99999 !important;
+
+    overflow: hidden !important;
+
+    cursor: pointer !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
-.whatsapp{
-    background:#25D366;
-    right:25px;
-    bottom:100px;
+
+/* ==========================
+   WHATSAPP
+========================== */
+
+.fs-floating-whatsapp {
+
+    background: #25D366 !important;
+
+    bottom: 100px !important;
 }
 
-.call{
-    background:#2563eb;
-    right:25px;
-    bottom:25px;
+
+/* ==========================
+   CALL
+========================== */
+
+.fs-floating-call {
+
+    background: #2563eb !important;
+
+    bottom: 25px !important;
 }
 
-.whatsapp:hover,
-.call:hover{
-    transform:scale(1.1);
+
+/* ==========================
+   ICONS
+========================== */
+
+.fs-floating-whatsapp svg,
+.fs-floating-call svg {
+
+    display: block !important;
+
+    width: 27px !important;
+    height: 27px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    fill: #ffffff !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none !important;
+
+    flex-shrink: 0 !important;
 }
 
+
+/* ==========================
+   HOVER
+========================== */
+
+.fs-floating-whatsapp:hover,
+.fs-floating-call:hover {
+
+    transform: scale(1.08);
+}
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 768px) {
+
+    .fs-floating-whatsapp,
+    .fs-floating-call {
+
+        width: 55px !important;
+        height: 55px !important;
+
+        right: 16px !important;
+    }
+
+
+    .fs-floating-whatsapp {
+
+        bottom: 88px !important;
+    }
+
+
+    .fs-floating-call {
+
+        bottom: 18px !important;
+    }
+
+
+    .fs-floating-whatsapp svg,
+    .fs-floating-call svg {
+
+        width: 24px !important;
+        height: 24px !important;
+    }
+
+}
 /* ==========================================
    RESPONSIVE DESIGN
 ========================================== */
@@ -1362,4 +1460,765 @@ SERVICE CTA
     transform:translateY(-2px);
 }
 
+
+/* =========================================
+   FIXOSERV HERO VIDEO
+   ========================================= */
+
+.hero-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+
+    /* soft blending into white background */
+    -webkit-mask-image: radial-gradient(
+        ellipse 78% 85% at 50% 50%,
+        #000 58%,
+        rgba(0,0,0,.9) 72%,
+        rgba(0,0,0,.45) 88%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 78% 85% at 50% 50%,
+        #000 58%,
+        rgba(0,0,0,.9) 72%,
+        rgba(0,0,0,.45) 88%,
+        transparent 100%
+    );
+}
+
+@media (max-width: 768px) {
+    .hero-video {
+        -webkit-mask-image: radial-gradient(
+            ellipse 90% 85% at 50% 50%,
+            #000 65%,
+            rgba(0,0,0,.75) 85%,
+            transparent 100%
+        );
+
+        mask-image: radial-gradient(
+            ellipse 90% 85% at 50% 50%,
+            #000 65%,
+            rgba(0,0,0,.75) 85%,
+            transparent 100%
+        );
+    }
+}
+
+
+/* =================================
+   FIXOSERV BRAND LOGO
+   ================================= */
+
+header .logo a {
+    display: flex;
+    align-items: center;
+    gap: 4px !important;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Bigger brand icon */
+header .logo img {
+    width: 58px !important;
+    height: 58px !important;
+    object-fit: contain;
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+}
+
+/* Brand name */
+header .logo .fixo,
+header .logo .serv {
+    font-size: 34px !important;
+    font-weight: 700 !important;
+    letter-spacing: -1.5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+header .logo .fixo {
+    color: #111827;
+}
+
+header .logo .serv {
+    color: #2563eb;
+}
+
+
+/* =================================
+   MOBILE
+   ================================= */
+
+@media (max-width: 768px) {
+
+    header .logo a {
+        gap: 3px !important;
+    }
+
+    header .logo img {
+        width: 46px !important;
+        height: 46px !important;
+    }
+
+    header .logo .fixo,
+    header .logo .serv {
+        font-size: 28px !important;
+        letter-spacing: -1.2px !important;
+    }
+}
+
+
+
+/* =========================================
+   FIXOSERV HEADER LOGO - FINAL
+   ========================================= */
+
+.logo a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+}
+
+/* LOGO ICON ONLY */
+.logo a img {
+    width: 68px !important;
+height: 68px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 6px 0 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* FIXO */
+.logo a .fixo {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+
+/* SERV */
+.logo a .serv {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .logo a img {
+        width: 46px !important;
+        height: 46px !important;
+        margin-right: 4px !important;
+    }
+
+    .logo a {
+        gap: 0 !important;
+    }
+}
+/* =========================================================
+   FIXOSERV - FINAL COMMON NAVBAR
+   USE THIS ON ALL 5 USER PAGES
+   ========================================================= */
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+
+/* =========================
+   NAVBAR
+   ========================= */
+
+.navbar {
+    width: 100%;
+    height: 96px;
+
+    padding: 0 80px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   LOGO
+   ========================= */
+
+.navbar .logo {
+    position: absolute;
+
+    left: 80px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    margin: 0;
+    padding: 0;
+
+    z-index: 20;
+}
+
+.navbar .logo a {
+    display: flex;
+    align-items: center;
+
+    gap: 0;
+
+    margin: 0;
+    padding: 0;
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar .logo img {
+    width: 68px !important;
+    height: 68px !important;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0 4px 0 0 !important;
+    padding: 0 !important;
+
+    flex-shrink: 0;
+}
+
+.navbar .logo .fixo,
+.navbar .logo .serv {
+    font-size: 34px !important;
+    font-weight: 700 !important;
+
+    line-height: 1 !important;
+
+    letter-spacing: -1.5px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.navbar .logo .fixo {
+    color: #111827;
+}
+
+.navbar .logo .serv {
+    color: #2563eb;
+}
+
+
+/* =========================
+   DESKTOP NAV LINKS
+   ========================= */
+
+.navbar .nav-links {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 45px;
+
+    width: max-content;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    z-index: 10;
+}
+
+.navbar .nav-links li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-links a {
+    text-decoration: none;
+
+    color: #334155;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-links a:hover {
+    color: #2563eb;
+}
+
+
+    /* MOBILE DROPDOWN */
+
+    #mobileNav {
+        top: 78px;
+
+        left: 18px;
+        right: 18px;
+
+        width: auto;
+
+        border-radius: 14px;
+    }
+
+
+
+/* =========================================================
+   FIXOSERV — PROFILE / PASSWORD MODALS
+   ========================================================= */
+
+/* =========================
+   MODAL BACKGROUND
+   ========================= */
+
+.profile-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    z-index: 20000;
+}
+
+
+/* =========================
+   MODAL BOX
+   ========================= */
+
+.profile-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    padding: 32px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.22);
+}
+
+
+/* =========================
+   CLOSE ICON
+   ========================= */
+
+#closeProfile,
+#closePassword {
+    position: absolute;
+
+    top: 14px;
+    right: 18px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #64748b;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    border-radius: 8px;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+#closeProfile:hover,
+#closePassword:hover {
+    color: #0f172a;
+
+    background: #f1f5f9;
+}
+
+
+/* =========================
+   MODAL TITLE
+   ========================= */
+
+.profile-box h2 {
+    margin: 0 0 24px;
+
+    color: #0f172a;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+
+/* =========================
+   PROFILE IMAGE
+   ========================= */
+
+.profile-image {
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eff6ff;
+}
+
+.profile-image i {
+    color: #2563eb;
+
+    font-size: 42px;
+}
+
+
+/* =========================
+   PROFILE DETAILS
+   ========================= */
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.profile-details label {
+    margin-top: 6px;
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-details input {
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px 13px;
+
+    color: #0f172a;
+
+    background: #ffffff;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.profile-details input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.profile-details input[readonly] {
+    background: #f8fafc;
+
+    color: #64748b;
+}
+
+
+/* =========================
+   PASSWORD INPUT
+   ========================= */
+
+.password-box {
+    position: relative;
+
+    width: 100%;
+}
+
+.password-box input {
+    padding-right: 46px;
+}
+
+.password-box i {
+    position: absolute;
+
+    top: 50%;
+    right: 14px;
+
+    transform: translateY(-50%);
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.password-box i:hover {
+    color: #2563eb;
+}
+
+
+/* =========================
+   FORGOT PASSWORD
+   ========================= */
+
+#forgotPasswordLink {
+    display: inline-block;
+
+    margin-top: 6px;
+
+    color: #2563eb !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.4;
+}
+
+
+/* =========================
+   MODAL BUTTONS
+   ========================= */
+
+.profile-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 26px;
+}
+
+.profile-buttons button {
+    flex: 1;
+
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    border: 1px solid transparent;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Primary */
+
+#saveProfileBtn,
+#updatePasswordBtn {
+    color: #ffffff;
+
+    background: #2563eb;
+
+    border-color: #2563eb;
+}
+
+#saveProfileBtn:hover,
+#updatePasswordBtn:hover {
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-1px);
+}
+
+
+/* Secondary */
+
+#closeProfileBtn,
+#closePasswordBtn {
+    color: #334155;
+
+    background: #ffffff;
+
+    border-color: #cbd5e1;
+}
+
+#closeProfileBtn:hover,
+#closePasswordBtn:hover {
+    background: #f8fafc;
+
+    border-color: #94a3b8;
+}
+
+
+/* =========================
+   TOAST
+   ========================= */
+
+#toast {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    max-width: min(380px, calc(100vw - 40px));
+
+    padding: 13px 17px;
+
+    color: #ffffff;
+
+    background: #0f172a;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 35px rgba(15, 23, 42, 0.20);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(12px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease;
+
+    z-index: 30000;
+}
+
+#toast.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+#toast.success {
+    background: #15803d;
+}
+
+#toast.error {
+    background: #dc2626;
+}
+
+
+/* =========================
+   MODAL RESPONSIVE
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .profile-modal {
+        padding: 15px;
+    }
+
+    .profile-box {
+        max-width: 100%;
+
+        padding: 26px 20px;
+
+        border-radius: 16px;
+    }
+
+    .profile-box h2 {
+        font-size: 24px;
+    }
+
+    .profile-buttons {
+        flex-direction: column;
+    }
+
+    #toast {
+        right: 14px;
+        left: 14px;
+        bottom: 18px;
+
+        max-width: none;
+    }
+}
 
