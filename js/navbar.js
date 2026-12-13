@@ -597,7 +597,7 @@ if (!html) {
 
     const response =
         await fetch(
-            "components/navbar.html",
+            "/components/navbar.html",
             {
                  cache: "no-cache"
             }
