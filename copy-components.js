@@ -9,3 +9,8 @@ fs.cpSync("images", "dist/images", {
 });
 
 console.log("Components and images copied successfully!");
+
+
+fs.cpSync("js/footer.js", "dist/js/footer.js");
+
+console.log("Footer script copied successfully!");
