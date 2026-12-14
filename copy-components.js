@@ -4,4 +4,8 @@ fs.cpSync("components", "dist/components", {
     recursive: true
 });
 
-console.log("Navbar and footer copied successfully!");
+fs.cpSync("images", "dist/images", {
+    recursive: true
+});
+
+console.log("Components and images copied successfully!");
